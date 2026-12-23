@@ -1,0 +1,17 @@
+﻿{
+  "name": "ritm-app",
+  "version": "1.0.0",
+  "description": "Ritm - Gunluk Aktivite, Diyet, Spor ve Takvim",
+  "main": "www/index.html",
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

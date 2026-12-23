@@ -1,0 +1,9 @@
+﻿{
+  "appId": "com.eminbas.ritm",
+  "appName": "Ritm",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
