@@ -23,10 +23,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Paketleri kur ve Android projesini olustur
+      - name: Paketleri kur, ikonu yerlestir ve Android projesini olustur
         run: |
           npm install
+          npm install -g @capacitor/assets
+          mkdir -p resources
+          cp Gemini_Generated_Image_*.jpg resources/icon.png || cp Gemini_Generated_Image_*.jpeg resources/icon.png
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#0284c7'
           npx cap sync android
 
       - name: APK derle
