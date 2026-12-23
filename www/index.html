@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-accent="emerald" data-card="rounded">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Ritm</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg-elev: #121821;
+    --card: #161e2a;
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f3f6fb;
+    --muted: #8b9bb0;
+    --accent: #10b981;
+    --accent-2: #34d399;
+    --accent-soft: rgba(16,185,129,0.14);
+    --danger: #f43f5e;
+    --warn: #f59e0b;
+    --blue: #3b82f6;
+    --radius: 20px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.32);
+  }
+  [data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-elev: #ffffff;
+    --card: #ffffff;
+    --card-border: rgba(15,23,42,0.08);
+    --text: #0f172a;
+    --muted: #64748b;
+    --shadow: 0 10px 28px rgba(15,23,42,0.07);
+  }
+  [data-accent="emerald"] { --accent:#10b981; --accent-2:#34d399; --accent-soft:rgba(16,185,129,0.14); }
+  [data-accent="ocean"]   { --accent:#0ea5e9; --accent-2:#38bdf8; --accent-soft:rgba(14,165,233,0.14); }
+  [data-accent="lavender"]{ --accent:#8b5cf6; --accent-2:#a78bfa; --accent-soft:rgba(139,92,246,0.14); }
+  [data-accent="sunset"]  { --accent:#f97316; --accent-2:#fb923c; --accent-soft:rgba(249,115,22,0.14); }
+
+  [data-card="rounded"] { --radius: 20px; }
+  [data-card="sharp"]   { --radius: 8px; }
+  [data-card="glass"]   { --radius: 22px; }
+  [data-card="glass"] .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  [data-theme="light"][data-card="glass"] .card {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(15,23,42,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 96px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 12px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 6px 18px var(--accent-soft);
+  }
+  .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
+  .brand p { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  .energy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .energy-pill.bump {
+    animation: energyBump 0.6s cubic-bezier(.34,1.56,.64,1);
+  }
+  .flame-badge {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0.3) translateY(6px);
+    transition: all 0.25s ease;
+    font-size: 15px;
+  }
+  .flame-badge.active {
+    opacity: 1;
+    animation: flamePop 1.4s ease forwards;
+  }
+  @keyframes energyBump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.16); }
+    100% { transform: scale(1); }
+  }
+  @keyframes flamePop {
+    0% { transform: scale(0.4) translateY(4px); opacity: 0; }
+    20% { transform: scale(1.45) translateY(-3px) rotate(-8deg); opacity: 1; }
+    50% { transform: scale(1.2) translateY(-1px) rotate(8deg); opacity: 1; }
+    80% { transform: scale(1.1) translateY(-4px); opacity: 1; }
+    100% { transform: scale(0.7) translateY(-8px); opacity: 0; }
+  }
+
+  /* Pages */
+  .page {
+    display: none;
+    padding: 16px 16px 24px;
+    animation: pageIn 0.35s cubic-bezier(.22,1,.36,1);
+  }
+  .page.active { display: block; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--accent-2);
+    margin: 14px 2px 8px;
+  }
+
+  /* Buttons & Inputs */
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.14s ease, opacity 0.2s ease, background 0.2s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 6px 18px var(--accent-soft);
+  }
+  .btn-ghost {
+    background: var(--accent-soft);
+    color: var(--accent-2);
+  }
+  .btn-muted {
+    background: rgba(148,163,184,0.14);
+    color: var(--text);
+  }
+  .btn-danger {
+    background: rgba(244,63,94,0.14);
+    color: var(--danger);
+  }
+  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+  .btn-block { width: 100%; }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .field { margin-bottom: 10px; }
+
+  /* Calorie Ring */
+  .hero-diet {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .ring-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    flex-shrink: 0;
+  }
+  .ring-wrap svg { transform: rotate(-90deg); width: 124px; height: 124px; }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .ring-center .val { font-size: 23px; font-weight: 800; line-height: 1.05; }
+  .ring-center .lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .macros { flex: 1; display: grid; gap: 9px; }
+  .macro-row { font-size: 12px; }
+  .macro-top { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+  .bar-bg { height: 7px; border-radius: 99px; background: rgba(148,163,184,0.18); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.55s cubic-bezier(.22,1,.36,1); }
+
+  /* Water Pitcher Card */
+  .water-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .water-visual {
+    position: relative;
+    width: 112px;
+    height: 106px;
+    flex-shrink: 0;
+  }
+  .glass-vessel {
+    position: absolute;
+    bottom: 2px;
+    left: 14px;
+    width: 72px;
+    height: 76px;
+    border: 3px solid rgba(56,189,248,0.55);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+    background: rgba(14,165,233,0.06);
+  }
+  .water-level {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    transition: height 0.65s cubic-bezier(.22,1,.36,1);
+  }
+  .water-wave {
+    position: absolute;
+    top: -6px;
+    left: -20%;
+    width: 140%;
+    height: 12px;
+    background: rgba(186,230,253,0.65);
+    border-radius: 45%;
+    animation: waveMove 2.6s linear infinite;
+  }
+  @keyframes waveMove {
+    0% { transform: translateX(-8%) rotate(0deg); }
+    50% { transform: translateX(8%) rotate(2deg); }
+    100% { transform: translateX(-8%) rotate(0deg); }
+  }
+  .pitcher-svg {
+    position: absolute;
+    top: -6px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    transform-origin: 70% 80%;
+    transition: transform 0.35s ease;
+    pointer-events: none;
+  }
+  .pitcher-svg.pouring {
+    animation: tiltPour 0.85s ease;
+  }
+  .pour-stream {
+    position: absolute;
+    top: 26px;
+    left: 48px;
+    width: 5px;
+    height: 0;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #bae6fd, #38bdf8);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pour-stream.pouring {
+    animation: streamFlow 0.85s ease;
+  }
+  @keyframes tiltPour {
+    0% { transform: rotate(0deg) translate(0,0); }
+    25% { transform: rotate(-42deg) translate(-12px,-4px); }
+    72% { transform: rotate(-42deg) translate(-12px,-4px); }
+    100% { transform: rotate(0deg) translate(0,0); }
+  }
+  @keyframes streamFlow {
+    0% { height: 0; opacity: 0; }
+    20% { height: 64px; opacity: 0.95; }
+    70% { height: 64px; opacity: 0.95; }
+    100% { height: 0; opacity: 0; transform: translateY(45px); }
+  }
+
+  /* Food list & Estimate */
+  .estimate-hint {
+    font-size: 12px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .estimate-hint.found {
+    display: flex;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+  }
+  .estimate-hint.miss {
+    display: flex;
+    background: rgba(245,158,11,0.14);
+    color: var(--warn);
+  }
+  .food-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--card-border);
+    margin-bottom: 8px;
+    animation: slideUp 0.28s ease;
+  }
+  .food-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: var(--accent-soft);
+    flex-shrink: 0;
+    animation: gentleBob 3.2s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .food-meta { flex: 1; min-width: 0; }
+  .food-meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .food-meta p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .food-cal { font-size: 14px; font-weight: 800; color: var(--accent-2); white-space: nowrap; }
+
+  /* Sport Cards */
+  .sport-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sport-tile {
+    position: relative;
+    padding: 14px 12px;
+    border-radius: 16px;
+    color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease;
+  }
+  .sport-tile:active { transform: scale(0.95); }
+  .sport-tile.selected {
+    border-color: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    transform: scale(1.02);
+  }
+  .sport-tile .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+  .sport-tile .name { font-size: 13px; font-weight: 800; }
+  .sport-tile .met { font-size: 10px; opacity: 0.88; font-weight: 600; }
+
+  /* Calendar 3D Page Flip */
+  .cal-stage { perspective: 1000px; }
+  .cal-sheet {
+    transform-origin: top center;
+    transition: transform 0.35s ease, opacity 0.28s ease;
+  }
+  .cal-sheet.flip-next { animation: pageFlipNext 0.42s cubic-bezier(.22,1,.36,1); }
+  .cal-sheet.flip-prev { animation: pageFlipPrev 0.42s cubic-bezier(.22,1,.36,1); }
+  @keyframes pageFlipNext {
+    0% { transform: rotateX(0deg) scale(1); opacity: 1; }
+    45% { transform: rotateX(-24deg) scale(0.96); opacity: 0.35; }
+    100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes pageFlipPrev {
+    0% { transform: rotateX(0deg) scale(1); opacity: 1; }
+    45% { transform: rotateX(24deg) scale(0.96); opacity: 0.35; }
+    100% { transform: rotateX(0deg) scale(1); opacity: 1; }
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+  .cal-dow { font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+  .cal-day {
+    min-height: 46px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 2px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--bg-elev);
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+  }
+  .cal-day.empty { background: transparent; cursor: default; }
+  .cal-day.today { border-color: var(--accent); color: var(--accent-2); }
+  .cal-day.selected { background: var(--accent); color: #fff; }
+  .cal-emojis { display: flex; gap: 1px; font-size: 10px; margin-top: 2px; flex-wrap: wrap; justify-content: center; }
+
+  /* Plans */
+  .plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--card-border);
+    margin-bottom: 8px;
+  }
+  .plan-emoji {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .plan-item.done { opacity: 0.55; }
+  .plan-item.done h4 { text-decoration: line-through; }
+
+  /* Swatches & Options */
+  .swatch-row { display: flex; gap: 10px; }
+  .swatch {
+    width: 36px; height: 36px; border-radius: 12px; cursor: pointer;
+    border: 3px solid transparent; transition: transform 0.18s ease;
+  }
+  .swatch.active { border-color: var(--text); transform: scale(1.1); }
+
+  /* Bottom Nav */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px 12px;
+    background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid var(--card-border);
+    z-index: 40;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.18s ease;
+  }
+  .nav-btn .ico { font-size: 20px; line-height: 1; transition: transform 0.2s cubic-bezier(.34,1.56,.64,1); }
+  .nav-btn.active { color: var(--accent-2); }
+  .nav-btn.active .ico { transform: translateY(-2px) scale(1.12); }
+
+  /* Floating Timer Button */
+  .fab-timer {
+    position: fixed;
+    right: max(18px, calc(50% - 222px));
+    bottom: 84px;
+    height: 54px;
+    min-width: 54px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+    cursor: pointer;
+    z-index: 45;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .fab-timer:active { transform: scale(0.93); }
+
+  /* Modal & Toast & Confetti */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.62);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-elev);
+    border-radius: 26px 26px 0 0;
+    padding: 20px 18px 28px;
+    border-top: 1px solid var(--card-border);
+    animation: sheetUp 0.3s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .timer-display {
+    font-size: 46px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 14px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .toast {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.28s ease;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .legal-box {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    background: var(--bg-elev);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<div class="app-shell">
+  <header>
+    <div class="brand">
+      <div class="brand-icon" id="brandIcon">R</div>
+      <div>
+        <h1>Ritm</h1>
+        <p id="headerDate"></p>
+      </div>
+    </div>
+    <div class="energy-pill" id="energyPill">
+      <span id="burnedTotal">0</span> kcal
+      <span class="flame-badge" id="flameBadge">🔥</span>
+    </div>
+  </header>
+
+  <!-- 1. DIET PAGE -->
+  <section class="page active" id="page-diet">
+    <div class="card">
+      <div class="hero-diet">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 124 124">
+            <circle cx="62" cy="62" r="52" stroke="rgba(148,163,184,0.18)" stroke-width="11" fill="none" />
+            <circle id="calRing" cx="62" cy="62" r="52" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" fill="none"
+              stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 0.6s cubic-bezier(.22,1,.36,1);" />
+          </svg>
+          <div class="ring-center">
+            <div class="val" id="calEaten">0</div>
+            <div class="lbl">/ <span id="calGoalLbl">2000</span> kcal</div>
+          </div>
+        </div>
+        <div class="macros">
+          <div class="macro-row">
+            <div class="macro-top"><span>Protein</span><span id="pVal">0g</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="pBar" style="width:0%;background:#10b981;"></div></div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-top"><span>Karbonhidrat</span><span id="cVal">0g</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="cBar" style="width:0%;background:#3b82f6;"></div></div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-top"><span>Yağ</span><span id="fVal">0g</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="fBar" style="width:0%;background:#f59e0b;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card water-card">
+      <div>
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">Su Takibi</div>
+        <div style="font-size:24px;font-weight:800;margin:2px 0;"><span id="waterVal">0</span> <span style="font-size:13px;color:var(--muted);">/ <span id="waterGoalLbl">2500</span> ml</span></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="addWater(250)">+250 ml</button>
+          <button class="btn btn-ghost btn-sm" onclick="addWater(500)">+500 ml</button>
+          <button class="btn btn-muted btn-sm" onclick="addWater(-250)">-250</button>
+        </div>
+      </div>
+      <div class="water-visual">
+        <svg class="pitcher-svg" id="pitcherSvg" viewBox="0 0 64 64">
+          <path d="M18 16h22l4 32a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6l4-32z" fill="#38bdf8" opacity="0.9"/>
+          <path d="M40 20c10 0 12 18 2 22" stroke="#bae6fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M16 16l-6-4h10" fill="#0ea5e9"/>
+        </svg>
+        <div class="pour-stream" id="pourStream"></div>
+        <div class="glass-vessel">
+          <div class="water-level" id="waterLevel" style="height:0%;">
+            <div class="water-wave"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Öğün Ekle</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Öğün Tipi</label>
+          <select id="mealType">
+            <option>Kahvaltı</option>
+            <option>Öğle</option>
+            <option>Akşam</option>
+            <option>Ara Öğün</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Porsiyon</label>
+          <select id="foodPortion" onchange="estimateFood()">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x (Standart)</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Yiyecek Adı (örn: tavuk döner, yumurta, mercimek çorbası)</label>
+        <input id="foodName" placeholder="En az 3 harf yazın..." oninput="estimateFood()" />
+      </div>
+      <div class="estimate-hint" id="estimateHint"></div>
+      <div class="grid-3">
+        <div class="field"><label>Kalori</label><input id="foodCal" type="number" placeholder="0" /></div>
+        <div class="field"><label>Protein (g)</label><input id="foodP" type="number" placeholder="0" /></div>
+        <div class="field"><label>Karb (g)</label><input id="foodC" type="number" placeholder="0" /></div>
+      </div>
+      <input id="foodF" type="hidden" value="0" />
+      <input id="foodEmoji" type="hidden" value="🍽️" />
+      <button class="btn btn-primary btn-block" onclick="addFood()">Öğüne Kaydet</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Bugünkü Öğünler</span><span style="font-size:12px;color:var(--muted);" id="foodCount">0 kayıt</span></div>
+      <div id="foodList"></div>
+    </div>
+  </section>
+
+  <!-- 2. SPORT PAGE -->
+  <section class="page" id="page-sport">
+    <div class="card">
+      <div class="card-title"><span>Günlük Spor Hedefi</span><span id="sportProgressLbl" style="color:var(--accent-2);font-size:13px;">0 / 400 kcal</span></div>
+      <div class="bar-bg" style="height:10px;"><div class="bar-fill" id="sportBar" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Aktivite Seç</div>
+      <div class="sport-grid" id="sportGrid"></div>
+      <div class="field">
+        <label>Süre: <strong id="sportMinLbl">30</strong> dk — Tahmini Yakım: <strong id="sportEstLbl" style="color:var(--accent-2);">0 kcal</strong></label>
+        <input type="range" id="sportMin" min="5" max="120" step="5" value="30" oninput="updateSportEstimate()" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="logWorkout()">Antrenmanı Kaydet 🔥</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bugünkü Antrenmanlar</div>
+      <div id="workoutList"></div>
+    </div>
+  </section>
+
+  <!-- 3. PLANS PAGE -->
+  <section class="page" id="page-plans">
+    <div class="card">
+      <div class="card-title">Yeni Plan / Aktivite</div>
+      <div class="field">
+        <label>Başlık</label>
+        <input id="planTitle" placeholder="Örn: Tiyatro" />
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tarih</label><input id="planDate" type="date" /></div>
+        <div class="field"><label>Saat</label><input id="planTime" type="time" value="19:00" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Konum</label><input id="planLoc" placeholder="Örn: Taksim AKM" /></div>
+        <div class="field">
+          <label>Kategori</label>
+          <select id="planCat">
+            <option value="🎭">🎭 Kültür / Sanat</option>
+            <option value="💼">💼 İş / Toplantı</option>
+            <option value="🏃">🏃 Spor / Sağlık</option>
+            <option value="🍽️">🍽️ Yemek / Buluşma</option>
+            <option value="📌">📌 Genel Plan</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="addPlan()">Planı Ekle</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Planlarım</span><button class="btn btn-ghost btn-sm" onclick="exportICS()">Takvime Aktar (.ics)</button></div>
+      <div id="planList"></div>
+    </div>
+  </section>
+
+  <!-- 4. CALENDAR PAGE -->
+  <section class="page" id="page-calendar">
+    <div class="card cal-stage">
+      <div class="card-title">
+        <button class="btn btn-muted btn-sm" onclick="shiftMonth(-1)">‹</button>
+        <span id="calMonthTitle"></span>
+        <button class="btn btn-muted btn-sm" onclick="shiftMonth(1)">›</button>
+      </div>
+      <div class="cal-sheet" id="calSheet">
+        <div class="cal-grid" style="margin-bottom:6px;">
+          <div class="cal-dow">Pzt</div><div class="cal-dow">Sal</div><div class="cal-dow">Çar</div>
+          <div class="cal-dow">Per</div><div class="cal-dow">Cum</div><div class="cal-dow">Cmt</div><div class="cal-dow">Paz</div>
+        </div>
+        <div class="cal-grid" id="calDays"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="selectedDayTitle">Seçili Gün Planları</div>
+      <div id="selectedDayPlans"></div>
+    </div>
+  </section>
+
+  <!-- 5. SETTINGS PAGE -->
+  <section class="page" id="page-settings">
+    <div class="card">
+      <div class="card-title">Profil Bilgileri & VKİ</div>
+      <div class="grid-2">
+        <div class="field"><label>Boy (cm)</label><input id="uHeight" type="number" oninput="saveProfile()" /></div>
+        <div class="field"><label>Kilo (kg)</label><input id="uWeight" type="number" oninput="saveProfile()" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Yaş</label><input id="uAge" type="number" oninput="saveProfile()" /></div>
+        <div class="field">
+          <label>Cinsiyet</label>
+          <select id="uGender" onchange="saveProfile()">
+            <option value="Erkek">Erkek</option>
+            <option value="Kadın">Kadın</option>
+            <option value="Belirtmek İstemiyorum">Belirtmek İstemiyorum</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:12px;background:var(--accent-soft);margin-top:4px;">
+        <span style="font-size:13px;font-weight:700;">Vücut Kitle İndeksi (VKİ)</span>
+        <span id="bmiResult" style="font-size:14px;font-weight:800;color:var(--accent-2);">—</span>
+      </div>
+    </div>
+
+    <div class="section-label">Hedeflerim</div>
+    <div class="card">
+      <div class="grid-3">
+        <div class="field"><label>Kalori (kcal)</label><input id="gCal" type="number" onchange="saveGoals()" /></div>
+        <div class="field"><label>Su (ml)</label><input id="gWater" type="number" onchange="saveGoals()" /></div>
+        <div class="field"><label>Spor (kcal)</label><input id="gSport" type="number" onchange="saveGoals()" /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Görünüm & Tema</div>
+      <div class="field">
+        <label>Mod</label>
+        <div class="grid-2">
+          <button class="btn btn-muted" onclick="setPref('theme','dark')">🌙 Koyu</button>
+          <button class="btn btn-muted" onclick="setPref('theme','light')">☀️ Açık</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Vurgu Rengi</label>
+        <div class="swatch-row">
+          <div class="swatch" data-s="emerald" style="background:#10b981;" onclick="setPref('accent','emerald')"></div>
+          <div class="swatch" data-s="ocean" style="background:#0ea5e9;" onclick="setPref('accent','ocean')"></div>
+          <div class="swatch" data-s="lavender" style="background:#8b5cf6;" onclick="setPref('accent','lavender')"></div>
+          <div class="swatch" data-s="sunset" style="background:#f97316;" onclick="setPref('accent','sunset')"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Kart Stili</label>
+        <div class="grid-3">
+          <button class="btn btn-muted btn-sm" onclick="setPref('card','rounded')">Yuvarlak</button>
+          <button class="btn btn-muted btn-sm" onclick="setPref('card','sharp')">Keskin</button>
+          <button class="btn btn-muted btn-sm" onclick="setPref('card','glass')">Cam</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Gizlilik, KVKK ve Yasal Uyarı <span>▾</span></summary>
+        <div class="legal-box">
+          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Girdiğiniz beslenme, spor, profil ve plan verileri yalnızca cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır; hiçbir sunucuya aktarılmaz, üçüncü taraflarla paylaşılmaz ve işlenmez.<br><br>
+          <strong>Hukuki Sorumluluk Reddi:</strong> Uygulama içerisinde sunulan kalori, makro besin, egzersiz enerji harcaması (MET) ve Vücut Kitle İndeksi (VKİ) hesaplamaları yalnızca bilgilendirme amaçlı <em>yaklaşık tahminlerdir</em>. Bu değerler kesin sonuç niteliği taşımaz; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Beslenme ve egzersiz programlarınız için uzman bir hekime veya diyetisyene danışmanız önerilir.
+        </div>
+      </details>
+    </div>
+
+    <div class="grid-2">
+      <button class="btn btn-ghost" onclick="exportBackup()">JSON Yedek Al</button>
+      <button class="btn btn-danger" onclick="resetAll()">Verileri Sıfırla</button>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="diet" onclick="switchTab('diet')"><span class="ico">🥗</span>Diyet</button>
+    <button class="nav-btn" data-tab="sport" onclick="switchTab('sport')"><span class="ico">🏃</span>Spor</button>
+    <button class="nav-btn" data-tab="plans" onclick="switchTab('plans')"><span class="ico">📝</span>Planlar</button>
+    <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')"><span class="ico">📅</span>Takvim</button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙️</span>Ayarlar</button>
+  </nav>
+</div>
+
+<!-- Floating Timer Button -->
+<button class="fab-timer" id="fabTimer" onclick="toggleTimerModal(true)">⏱️ <span id="fabTimeTxt">Sayaç</span></button>
+
+<!-- Timer Modal -->
+<div class="modal-backdrop" id="timerModal" onclick="if(event.target===this)toggleTimerModal(false)">
+  <div class="modal-sheet">
+    <div class="card-title"><span>Sayaç & Kronometre</span><button class="btn btn-muted btn-sm" onclick="toggleTimerModal(false)">Kapat</button></div>
+    <div class="grid-3" style="margin-bottom:10px;">
+      <button class="btn btn-ghost btn-sm" onclick="setTimerMode('sw')">Kronometre</button>
+      <button class="btn btn-muted btn-sm" onclick="setTimerMode('cd')">60 sn Dinlen</button>
+      <button class="btn btn-muted btn-sm" onclick="setTimerMode('pomo')">25 dk Odak</button>
+    </div>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <div class="grid-2">
+      <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimerRun()">Başlat</button>
+      <button class="btn btn-muted" onclick="resetTimer()">Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'ritm_v2_state';
+const TODAY = new Date().toISOString().slice(0,10);
+
+const FOOD_DB = [
+  { keys:['yumurta','haslanmis yumurta','omlet'], name:'Yumurta', cal:155, p:13, c:1, f:11, emoji:'🍳' },
+  { keys:['tavuk doner','tavuk dürüm','doner','dürüm'], name:'Tavuk Döner Dürüm', cal:490, p:29, c:46, f:20, emoji:'🥙' },
+  { keys:['lahmacun'], name:'Lahmacun', cal:230, p:11, c:30, f:7, emoji:'🫓' },
+  { keys:['mercimek corbasi','mercimek çorbası','mercimek'], name:'Mercimek Çorbası', cal:140, p:8, c:20, f:3, emoji:'🍲' },
+  { keys:['pilav','pirinc pilavi','pirinç pilavı'], name:'Pirinç Pilavı', cal:260, p:4, c:46, f:6, emoji:'🍚' },
+  { keys:['izgara tavuk','tavuk gogsu','tavuk göğsü'], name:'Izgara Tavuk Göğsü', cal:220, p:40, c:0, f:5, emoji:'🍗' },
+  { keys:['salata','coban salata','çoban salata'], name:'Salata', cal:95, p:2, c:10, f:5, emoji:'🥗' },
+  { keys:['elma'], name:'Elma', cal:95, p:0, c:25, f:0, emoji:'🍎' },
+  { keys:['muz'], name:'Muz', cal:105, p:1, c:27, f:0, emoji:'🍌' },
+  { keys:['kahve','americano','filtre kahve'], name:'Sade Kahve', cal:5, p:0, c:1, f:0, emoji:'☕' },
+  { keys:['latte','sutlu kahve','sütlü kahve'], name:'Latte', cal:120, p:6, c:10, f:6, emoji:'🥛' },
+  { keys:['burger','hamburger'], name:'Hamburger', cal:520, p:26, c:42, f:26, emoji:'🍔' },
+  { keys:['yulaf'], name:'Yulaf Ezmesi', cal:210, p:7, c:35, f:4, emoji:'🥣' },
+  { keys:['yogurt','yoğurt'], name:'Yoğurt', cal:110, p:6, c:8, f:6, emoji:'🫙' }
+];
+
+const SPORTS = [
+  { id:'walk', name:'Yürüyüş', emoji:'🚶', met:3.8, bg:'linear-gradient(135deg,#059669,#34d399)' },
+  { id:'run', name:'Koşu', emoji:'🏃', met:9.0, bg:'linear-gradient(135deg,#ea580c,#fb923c)' },
+  { id:'gym', name:'Ağırlık', emoji:'🏋️', met:6.0, bg:'linear-gradient(135deg,#4f46e5,#818cf8)' },
+  { id:'bike', name:'Bisiklet', emoji:'🚴', met:7.5, bg:'linear-gradient(135deg,#0284c7,#38bdf8)' },
+  { id:'swim', name:'Yüzme', emoji:'🏊', met:8.0, bg:'linear-gradient(135deg,#0891b2,#22d3ee)' },
+  { id:'football', name:'Futbol', emoji:'⚽', met:8.5, bg:'linear-gradient(135deg,#16a34a,#4ade80)' }
+];
+
+let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  prefs: { theme:'dark', accent:'emerald', card:'rounded' },
+  profile: { height:178, weight:78, age:27, gender:'Erkek' },
+  goals: { cal:2100, water:2500, sport:400 },
+  water: 750,
+  foods: [],
+  workouts: [],
+  plans: [
+    { id:1, title:'Tiyatro', date:TODAY, time:'19:00', loc:'Taksim AKM', cat:'🎭', done:false }
+  ]
+};
+
+let selectedSport = SPORTS[0];
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedCalDate = TODAY;
+let celebrated = { cal:false, water:false, sport:false };
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function norm(s) {
+  return (s||'').toLowerCase().trim()
+    .replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c');
+}
+
+/* Confetti */
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({length:70}, () => ({
+    x: canvas.width/2, y: canvas.height*0.35,
+    vx: (Math.random()-0.5)*11, vy: Math.random()*-10 - 3,
+    size: Math.random()*7+4, color:['#10b981','#38bdf8','#f59e0b','#f43f5e','#a78bfa'][Math.floor(Math.random()*5)],
+    rot: Math.random()*360, vr: (Math.random()-0.5)*10
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+      ctx.restore();
+    });
+    if (++frames < 95) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* Prefs & Tabs */
+function applyPrefs() {
+  document.documentElement.dataset.theme = state.prefs.theme;
+  document.documentElement.dataset.accent = state.prefs.accent;
+  document.documentElement.dataset.card = state.prefs.card;
+  document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.s === state.prefs.accent));
+}
+function setPref(k, v) { state.prefs[k] = v; applyPrefs(); save(); }
+function switchTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  if (tab === 'calendar') renderCalendar();
+}
+
+/* Diet */
+function estimateFood() {
+  const q = norm(document.getElementById('foodName').value);
+  const mult = parseFloat(document.getElementById('foodPortion').value || 1);
+  const hint = document.getElementById('estimateHint');
+  if (q.length < 3) { hint.className = 'estimate-hint'; return; }
+  const match = FOOD_DB.find(item => item.keys.some(k => q === norm(k) || norm(k).includes(q) && q.length >= 4 || q.includes(norm(k))));
+  if (match) {
+    document.getElementById('foodCal').value = Math.round(match.cal * mult);
+    document.getElementById('foodP').value = Math.round(match.p * mult);
+    document.getElementById('foodC').value = Math.round(match.c * mult);
+    document.getElementById('foodF').value = Math.round(match.f * mult);
+    document.getElementById('foodEmoji').value = match.emoji;
+    hint.className = 'estimate-hint found';
+    hint.textContent = `${match.emoji} Eşleşti: ${match.name} (${mult}x tahmini değerler dolduruldu)`;
+  } else {
+    document.getElementById('foodEmoji').value = '🍽️';
+    hint.className = 'estimate-hint miss';
+    hint.textContent = 'Kayıtlı tahmin bulunamadı. Kaloriyi kendiniz girin.';
+  }
+}
+
+function addFood() {
+  const name = document.getElementById('foodName').value.trim();
+  const cal = parseInt(document.getElementById('foodCal').value || 0, 10);
+  if (!name || cal <= 0) return toast('Yiyecek adı ve kalori girin');
+  state.foods.unshift({
+    id: Date.now(), meal: document.getElementById('mealType').value, name,
+    cal, p: parseInt(document.getElementById('foodP').value||0,10),
+    c: parseInt(document.getElementById('foodC').value||0,10),
+    f: parseInt(document.getElementById('foodF').value||0,10),
+    emoji: document.getElementById('foodEmoji').value || '🍽️'
+  });
+  document.getElementById('foodName').value = '';
+  document.getElementById('foodCal').value = '';
+  document.getElementById('foodP').value = '';
+  document.getElementById('foodC').value = '';
+  document.getElementById('estimateHint').className = 'estimate-hint';
+  save(); renderDiet();
+  const total = state.foods.reduce((a,b)=>a+b.cal,0);
+  if (total >= state.goals.cal && !celebrated.cal) { celebrated.cal = true; launchConfetti(); toast('Günlük kalori hedefine ulaştın! 🎉'); }
+}
+
+function deleteFood(id) { state.foods = state.foods.filter(f => f.id !== id); save(); renderDiet(); }
+
+function addWater(delta) {
+  state.water = Math.max(0, state.water + delta);
+  save();
+  if (delta > 0) {
+    const p = document.getElementById('pitcherSvg'), s = document.getElementById('pourStream');
+    p.classList.remove('pouring'); s.classList.remove('pouring');
+    void p.offsetWidth;
+    p.classList.add('pouring'); s.classList.add('pouring');
+  }
+  renderDiet();
+  if (state.water >= state.goals.water && !celebrated.water) { celebrated.water = true; launchConfetti(); toast('Su hedefine ulaştın! 💧'); }
+}
+
+function renderDiet() {
+  const cal = state.foods.reduce((a,b)=>a+b.cal,0);
+  const p = state.foods.reduce((a,b)=>a+b.p,0);
+  const c = state.foods.reduce((a,b)=>a+b.c,0);
+  const f = state.foods.reduce((a,b)=>a+b.f,0);
+  document.getElementById('calEaten').textContent = cal;
+  document.getElementById('calGoalLbl').textContent = state.goals.cal;
+  document.getElementById('pVal').textContent = p + 'g';
+  document.getElementById('cVal').textContent = c + 'g';
+  document.getElementById('fVal').textContent = f + 'g';
+  const pct = Math.min(1, cal / Math.max(1, state.goals.cal));
+  document.getElementById('calRing').style.strokeDashoffset = (326.7 * (1 - pct)).toFixed(1);
+  document.getElementById('pBar').style.width = Math.min(100, p/140*100) + '%';
+  document.getElementById('cBar').style.width = Math.min(100, c/250*100) + '%';
+  document.getElementById('fBar').style.width = Math.min(100, f/75*100) + '%';
+
+  document.getElementById('waterVal').textContent = state.water;
+  document.getElementById('waterGoalLbl').textContent = state.goals.water;
+  document.getElementById('waterLevel').style.height = Math.min(100, state.water / Math.max(1, state.goals.water) * 100) + '%';
+
+  document.getElementById('foodCount').textContent = state.foods.length + ' kayıt';
+  const list = document.getElementById('foodList');
+  list.innerHTML = state.foods.length ? state.foods.map(x => `
+    <div class="food-item">
+      <div class="food-avatar">${x.emoji}</div>
+      <div class="food-meta"><h4>${x.name}</h4><p>${x.meal} · P:${x.p}g K:${x.c}g Y:${x.f}g</p></div>
+      <div class="food-cal">${x.cal} kcal</div>
+      <button class="btn btn-danger btn-sm" onclick="deleteFood(${x.id})">×</button>
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Henüz öğün eklenmedi.</p>';
+}
+
+/* Sport */
+function renderSportGrid() {
+  document.getElementById('sportGrid').innerHTML = SPORTS.map(s => `
+    <div class="sport-tile ${s.id===selectedSport.id?'selected':''}" style="background:${s.bg};" onclick="selectSport('${s.id}')">
+      <span class="emoji">${s.emoji}</span>
+      <div class="name">${s.name}</div>
+      <div class="met">MET ${s.met}</div>
+    </div>`).join('');
+  updateSportEstimate();
+}
+function selectSport(id) { selectedSport = SPORTS.find(s => s.id === id); renderSportGrid(); }
+function updateSportEstimate() {
+  const min = parseInt(document.getElementById('sportMin').value, 10);
+  document.getElementById('sportMinLbl').textContent = min;
+  const kcal = Math.round(selectedSport.met * (state.profile.weight || 75) * (min / 60));
+  document.getElementById('sportEstLbl').textContent = kcal + ' kcal';
+  return kcal;
+}
+function logWorkout() {
+  const min = parseInt(document.getElementById('sportMin').value, 10);
+  const kcal = updateSportEstimate();
+  state.workouts.unshift({ id:Date.now(), name:selectedSport.name, emoji:selectedSport.emoji, min, kcal });
+  save(); renderWorkouts();
+  const pill = document.getElementById('energyPill'), flame = document.getElementById('flameBadge');
+  pill.classList.remove('bump'); flame.classList.remove('active');
+  void pill.offsetWidth;
+  pill.classList.add('bump'); flame.classList.add('active');
+  const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
+  if (burned >= state.goals.sport && !celebrated.sport) { celebrated.sport = true; launchConfetti(); toast('Spor hedefini tamamladın! 🔥'); }
+}
+function renderWorkouts() {
+  const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
+  document.getElementById('burnedTotal').textContent = burned;
+  document.getElementById('sportProgressLbl').textContent = `${burned} / ${state.goals.sport} kcal`;
+  document.getElementById('sportBar').style.width = Math.min(100, burned / Math.max(1, state.goals.sport) * 100) + '%';
+  document.getElementById('workoutList').innerHTML = state.workouts.length ? state.workouts.map(w => `
+    <div class="food-item">
+      <div class="food-avatar">${w.emoji}</div>
+      <div class="food-meta"><h4>${w.name}</h4><p>${w.min} dakika</p></div>
+      <div class="food-cal">${w.kcal} kcal</div>
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Bugün antrenman kaydı yok.</p>';
+}
+
+/* Plans & Calendar */
+function addPlan() {
+  const title = document.getElementById('planTitle').value.trim();
+  const date = document.getElementById('planDate').value || TODAY;
+  if (!title) return toast('Plan başlığı yazın');
+  state.plans.push({
+    id: Date.now(), title, date,
+    time: document.getElementById('planTime').value || '19:00',
+    loc: document.getElementById('planLoc').value.trim(),
+    cat: document.getElementById('planCat').value, done: false
+  });
+  document.getElementById('planTitle').value = '';
+  document.getElementById('planLoc').value = '';
+  save(); renderPlans(); toast('Plan eklendi');
+}
+function togglePlan(id) {
+  const p = state.plans.find(x => x.id === id);
+  if (p) p.done = !p.done;
+  save(); renderPlans(); renderCalendar();
+}
+function renderPlans() {
+  const sorted = [...state.plans].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  document.getElementById('planList').innerHTML = sorted.length ? sorted.map(p => `
+    <div class="plan-item ${p.done?'done':''}">
+      <div class="plan-emoji">${p.cat}</div>
+      <div style="flex:1;">
+        <h4>${p.title}</h4>
+        <p style="font-size:12px;color:var(--muted);margin-top:2px;">${p.date} · ${p.time}${p.loc ? ' · ' + p.loc : ''}</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="togglePlan(${p.id})">${p.done?'↩':'✓'}</button>
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;">Henüz plan yok.</p>';
+}
+function exportICS() {
+  if (!state.plans.length) return toast('Aktarılacak plan yok');
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ritm//TR'];
+  state.plans.forEach(p => {
+    const d = p.date.replace(/-/g,'') + 'T' + p.time.replace(':','') + '00';
+    lines.push('BEGIN:VEVENT', `SUMMARY:${p.cat} ${p.title}`, `DTSTART:${d}`, `LOCATION:${p.loc||''}`, 'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n')], {type:'text/calendar'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_planlar.ics'; a.click();
+}
+function shiftMonth(dir) {
+  calMonth += dir;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  const sheet = document.getElementById('calSheet');
+  sheet.classList.remove('flip-next','flip-prev');
+  void sheet.offsetWidth;
+  sheet.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
+  renderCalendar();
+}
+function renderCalendar() {
+  const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  document.getElementById('calMonthTitle').textContent = `${months[calMonth]} ${calYear}`;
+  const first = new Date(calYear, calMonth, 1);
+  const startOffset = (first.getDay() + 6) % 7;
+  const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+  let html = '';
+  for (let i=0;i<startOffset;i++) html += '<div class="cal-day empty"></div>';
+  for (let d=1;d<=totalDays;d++) {
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayPlans = state.plans.filter(p => p.date === ds);
+    const emojis = dayPlans.slice(0,3).map(p => p.cat).join('');
+    html += `<div class="cal-day ${ds===TODAY?'today':''} ${ds===selectedCalDate?'selected':''}" onclick="selectedCalDate='${ds}';renderCalendar();">${d}<div class="cal-emojis">${emojis}</div></div>`;
+  }
+  document.getElementById('calDays').innerHTML = html;
+  document.getElementById('selectedDayTitle').textContent = `${selectedCalDate} Planları`;
+  const list = state.plans.filter(p => p.date === selectedCalDate);
+  document.getElementById('selectedDayPlans').innerHTML = list.length ? list.map(p => `
+    <div class="plan-item"><div class="plan-emoji">${p.cat}</div><div><h4>${p.title}</h4><p style="font-size:12px;color:var(--muted);">${p.time} ${p.loc?'· '+p.loc:''}</p></div></div>`).join('')
+    : '<p style="font-size:13px;color:var(--muted);">Bu günde kayıtlı plan yok.</p>';
+}
+
+/* Profile & Goals */
+function loadSettings() {
+  document.getElementById('uHeight').value = state.profile.height;
+  document.getElementById('uWeight').value = state.profile.weight;
+  document.getElementById('uAge').value = state.profile.age;
+  document.getElementById('uGender').value = state.profile.gender;
+  document.getElementById('gCal').value = state.goals.cal;
+  document.getElementById('gWater').value = state.goals.water;
+  document.getElementById('gSport').value = state.goals.sport;
+  calcBMI();
+}
+function saveProfile() {
+  state.profile.height = parseFloat(document.getElementById('uHeight').value || 170);
+  state.profile.weight = parseFloat(document.getElementById('uWeight').value || 70);
+  state.profile.age = parseInt(document.getElementById('uAge').value || 25, 10);
+  state.profile.gender = document.getElementById('uGender').value;
+  save(); calcBMI(); updateSportEstimate();
+}
+function calcBMI() {
+  const h = (state.profile.height || 170) / 100;
+  const bmi = (state.profile.weight || 70) / (h * h);
+  let lbl = 'Normal';
+  if (bmi < 18.5) lbl = 'Zayıf'; else if (bmi >= 25 && bmi < 30) lbl = 'Fazla Kilolu'; else if (bmi >= 30) lbl = 'Obez';
+  document.getElementById('bmiResult').textContent = `${bmi.toFixed(1)} · ${lbl}`;
+}
+function saveGoals() {
+  state.goals.cal = parseInt(document.getElementById('gCal').value || 2000, 10);
+  state.goals.water = parseInt(document.getElementById('gWater').value || 2500, 10);
+  state.goals.sport = parseInt(document.getElementById('gSport').value || 400, 10);
+  save(); renderDiet(); renderWorkouts(); toast('Hedefler güncellendi');
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_yedek.json'; a.click();
+}
+function resetAll() { localStorage.removeItem(KEY); location.reload(); }
+
+/* Timer */
+let tMode = 'sw', tSec = 0, tInt = null;
+function fmtTime(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function toggleTimerModal(open) { document.getElementById('timerModal').classList.toggle('open', open); }
+function setTimerMode(m) {
+  resetTimer(); tMode = m;
+  tSec = m === 'cd' ? 60 : m === 'pomo' ? 1500 : 0;
+  document.getElementById('timerDisplay').textContent = fmtTime(tSec);
+}
+function toggleTimerRun() {
+  if (tInt) { clearInterval(tInt); tInt = null; document.getElementById('timerStartBtn').textContent = 'Başlat'; return; }
+  document.getElementById('timerStartBtn').textContent = 'Duraklat';
+  tInt = setInterval(() => {
+    if (tMode === 'sw') tSec++;
+    else { tSec--; if (tSec <= 0) { resetTimer(); toast('Süre doldu! ⏱️'); return; } }
+    const txt = fmtTime(tSec);
+    document.getElementById('timerDisplay').textContent = txt;
+    document.getElementById('fabTimeTxt').textContent = txt;
+  }, 1000);
+}
+function resetTimer() {
+  clearInterval(tInt); tInt = null;
+  tSec = tMode === 'cd' ? 60 : tMode === 'pomo' ? 1500 : 0;
+  document.getElementById('timerDisplay').textContent = fmtTime(tSec);
+  document.getElementById('fabTimeTxt').textContent = 'Sayaç';
+  document.getElementById('timerStartBtn').textContent = 'Başlat';
+}
+
+/* Init */
+document.getElementById('headerDate').textContent = new Date().toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' });
+document.getElementById('planDate').value = TODAY;
+applyPrefs(); loadSettings(); renderDiet(); renderSportGrid(); renderWorkouts(); renderPlans(); renderCalendar();
+</script>
+</body>
+</html>
