@@ -1,4 +1,4 @@
-name: Build Ritm APK
+name: Build Ritm Release APK
 
 on:
   workflow_dispatch:
@@ -33,12 +33,20 @@ jobs:
           npx capacitor-assets generate --android --iconBackgroundColor '#0284c7'
           npx cap sync android
 
-      - name: APK derle
+      - name: Imza anahtari olustur ve Release APK derle
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          keytool -genkey -v -keystore app/ritm-release.keystore -alias ritm -keyalg RSA -keysize 2048 -validity 10000 -storepass Ritm2026! -keypass Ritm2026! -dname "CN=Ritm, OU=App, O=Ritm, L=Istanbul, ST=Istanbul, C=TR"
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=$(pwd)/app/ritm-release.keystore \
+            -Pandroid.injected.signing.store.password=Ritm2026! \
+            -Pandroid.injected.signing.key.alias=ritm \
+            -Pandroid.injected.signing.key.password=Ritm2026!
 
-      - name: APK ciktisini yukle
+      - name: Imzali Release APK yukle
         uses: actions/upload-artifact@v4
         with:
-          name: ritm-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: ritm-release-apk
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/ritm-release.keystore
