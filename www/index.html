@@ -443,7 +443,199 @@
   .legal-box { margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--muted); background: var(--bg-elev); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); }
 </style>
 </head>
+  <script>
+  // === SES MOTORU (Web Audio API - Sıfır Dosya) ===
+  const RitmSFX = {
+    ctx: null,
+    enabled: localStorage.getItem('ritm_sfx') !== 'off',
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+    click() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(520, this.ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(260, this.ctx.currentTime + 0.05);
+      g.gain.setValueAtTime(0.08, this.ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.06);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(); o.stop(this.ctx.currentTime + 0.06);
+    },
+    water() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const dur = 0.45, sr = this.ctx.sampleRate;
+      const buf = this.ctx.createBuffer(1, sr * dur, sr);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(600, this.ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(1600, this.ctx.currentTime + dur);
+      filter.Q.value = 3.5;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, this.ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.18, this.ctx.currentTime + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
+      src.start();
+    },
+    pageFlip() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      const dur = 0.16, sr = this.ctx.sampleRate;
+      const buf = this.ctx.createBuffer(1, sr * dur, sr);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'highpass'; filter.frequency.value = 1800;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, this.ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+      src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
+      src.start();
+    }
+  };
+
+  // Tüm butonlara otomatik hafif tık sesi
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button')) RitmSFX.click();
+  });
+
+  // === İLK AÇILIŞ SİHİRBAZI ===
+  let obStep = 1, obData = { gender: '' };
+  function selectObGender(g, el) {
+    obData.gender = g;
+    document.querySelectorAll('.ob-choice').forEach(b => b.style.borderColor = '#334155');
+    el.style.borderColor = '#38bdf8';
+  }
+  function calcObTargets() {
+    const age = +document.getElementById('obAge').value || 25;
+    const h = +document.getElementById('obHeight').value || 175;
+    const w = +document.getElementById('obWeight').value || 70;
+    const act = +document.getElementById('obActivity').value || 1.375;
+    const goal = document.getElementById('obGoal').value;
+    let bmr = (10 * w) + (6.25 * h) - (5 * age) + (obData.gender === 'Kadın' ? -161 : 5);
+    let tdee = Math.round(bmr * act);
+    if (goal === 'lose') tdee -= 400;
+    if (goal === 'gain') tdee += 300;
+    const water = Math.round(w * 35);
+    obData.age = age; obData.height = h; obData.weight = w; obData.calGoal = tdee; obData.waterGoal = water;
+    document.getElementById('obSummaryCal').textContent = tdee + ' kcal';
+    document.getElementById('obSummaryWater').textContent = water + ' ml';
+  }
+  function renderObStep() {
+    document.querySelectorAll('.ob-step').forEach(s => s.style.display = (+s.dataset.step === obStep) ? 'block' : 'none');
+    document.getElementById('obStepText').textContent = `Adım ${obStep} / 4`;
+    document.getElementById('obProgress').style.width = (obStep * 25) + '%';
+    document.getElementById('obBackBtn').style.display = obStep > 1 ? 'inline-block' : 'none';
+    document.getElementById('obNextBtn').textContent = obStep === 4 ? "Ritm'e Başla" : 'Devam Et';
+    if (obStep === 4) calcObTargets();
+  }
+  function obNext() {
+    if (obStep === 1 && !obData.gender) return alert('Lütfen cinsiyet seç.');
+    if (obStep < 4) { obStep++; renderObStep(); }
+    else {
+      localStorage.setItem('ritm_profile', JSON.stringify(obData));
+      localStorage.setItem('ritm_onboarded', '1');
+      document.getElementById('onboardingOverlay').style.display = 'none';
+    }
+  }
+  function obPrev() { if (obStep > 1) { obStep--; renderObStep(); } }
+
+  if (!localStorage.getItem('ritm_onboarded')) {
+    document.getElementById('onboardingOverlay').style.display = 'flex';
+  }
+</script>
 <body>
+  <!-- İLK AÇILIŞ KURULUM SİHİRBAZI -->
+<div id="onboardingOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0b0f14; color:#e2e8f0; padding:24px 20px; overflow-y:auto; flex-direction:column; justify-content:space-between;">
+  <div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <span style="color:#38bdf8; font-weight:700; font-size:20px;">Ritm</span>
+      <span id="obStepText" style="font-size:13px; color:#94a3b8;">Adım 1 / 4</span>
+    </div>
+    <div style="height:4px; background:#1e293b; border-radius:99px; margin-bottom:28px; overflow:hidden;">
+      <div id="obProgress" style="height:100%; width:25%; background:#0284c7; transition:width 0.3s ease;"></div>
+    </div>
+
+    <!-- Adım 1 -->
+    <div class="ob-step" data-step="1">
+      <h2 style="margin:0 0 8px;">Hoş Geldin</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 24px;">Sana özel günlük kalori ve su hedefini hesaplayabilmemiz için birkaç kısa bilgi alacağız. Tüm verilerin yalnızca cihazında kalır.</p>
+      <label style="display:block; margin-bottom:8px; font-size:14px;">Cinsiyet</label>
+      <div style="display:flex; gap:12px;">
+        <button type="button" class="ob-choice" onclick="selectObGender('Erkek', this)" style="flex:1; padding:14px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#fff;">Erkek</button>
+        <button type="button" class="ob-choice" onclick="selectObGender('Kadın', this)" style="flex:1; padding:14px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#fff;">Kadın</button>
+      </div>
+    </div>
+
+    <!-- Adım 2 -->
+    <div class="ob-step" data-step="2" style="display:none;">
+      <h2 style="margin:0 0 8px;">Vücut Bilgilerin</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Yaklaşık değerlerini girebilirsin, istediğin zaman Ayarlar'dan güncelleyebilirsin.</p>
+      <label style="font-size:13px; color:#cbd5e1;">Yaş</label>
+      <input id="obAge" type="number" placeholder="Örn: 27" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+      <label style="font-size:13px; color:#cbd5e1;">Boy (cm)</label>
+      <input id="obHeight" type="number" placeholder="Örn: 178" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+      <label style="font-size:13px; color:#cbd5e1;">Kilo (kg)</label>
+      <input id="obWeight" type="number" step="0.1" placeholder="Örn: 78" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+    </div>
+
+    <!-- Adım 3 -->
+    <div class="ob-step" data-step="3" style="display:none;">
+      <h2 style="margin:0 0 8px;">Hedef ve Hareket</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Günlük yaşam tempona göre hedeflerini belirleyelim.</p>
+      <label style="font-size:13px; color:#cbd5e1;">Günlük Aktivite Düzeyi</label>
+      <select id="obActivity" style="width:100%; padding:12px; margin:6px 0 16px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+        <option value="1.2">Hareketsiz (Masa başı)</option>
+        <option value="1.375" selected>Az Aktif (Haftada 1-3 gün spor)</option>
+        <option value="1.55">Orta Aktif (Haftada 3-5 gün spor)</option>
+        <option value="1.725">Çok Aktif (Yoğun antrenman)</option>
+      </select>
+      <label style="font-size:13px; color:#cbd5e1;">Hedefin</label>
+      <select id="obGoal" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+        <option value="lose">Kilo Vermek (Yağ Yakımı)</option>
+        <option value="maintain" selected>Kilomu Korumak</option>
+        <option value="gain">Kilo / Kas Almak</option>
+      </select>
+    </div>
+
+    <!-- Adım 4 -->
+    <div class="ob-step" data-step="4" style="display:none;">
+      <h2 style="margin:0 0 8px;">Profilin Hazır!</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Girdiğin bilgilere göre önerilen günlük başlangıç hedeflerin:</p>
+      <div style="background:#161e2a; border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:18px; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+          <span style="color:#94a3b8;">Günlük Kalori Hedefi</span>
+          <strong id="obSummaryCal" style="color:#38bdf8; font-size:18px;">— kcal</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:#94a3b8;">Günlük Su Hedefi</span>
+          <strong id="obSummaryWater" style="color:#38bdf8; font-size:18px;">— ml</strong>
+        </div>
+      </div>
+      <p style="font-size:12px; color:#64748b;">Bu değerler yaklaşık tahmindir, tıbbi tavsiye niteliği taşımaz.</p>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px; margin-top:24px;">
+    <button type="button" id="obBackBtn" onclick="obPrev()" style="display:none; padding:14px 18px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#cbd5e1;">Geri</button>
+    <button type="button" id="obNextBtn" onclick="obNext()" style="flex:1; padding:14px; border-radius:12px; border:none; background:#0284c7; color:#fff; font-weight:600;">Devam Et</button>
+  </div>
+</div>
 <canvas id="confettiCanvas"></canvas>
 <div class="toast" id="toast"></div>
 
