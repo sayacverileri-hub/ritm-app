@@ -287,17 +287,10 @@
       <div id="obProgress" style="height:100%; width:25%; background:linear-gradient(90deg,#0284c7,#38bdf8); transition:width 0.3s ease;"></div>
     </div>
 
-    <!-- Adım 1: Hesap & Profil Fotoğrafı -->
+    <!-- Adım 1: Hesap -->
     <div class="ob-step" data-step="1">
       <h2 style="margin:0 0 8px;">Hesabını Oluştur</h2>
-      <p style="color:#94a3b8; font-size:14px; margin:0 0 22px;">Bilgilerin ve profil fotoğrafın yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez.</p>
-      <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:20px;">
-        <label for="obAvatarInput" style="width:94px; height:94px; border-radius:50%; background:#161e2a; border:2px dashed #38bdf8; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;">
-          <img id="obAvatarPreview" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
-          <span id="obAvatarPlaceholder" style="font-size:12px; color:#38bdf8; text-align:center; font-weight:700;">Fotoğraf<br>Ekle</span>
-        </label>
-        <input id="obAvatarInput" type="file" accept="image/*" style="display:none;" onchange="handleObAvatar(event)">
-      </div>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 22px;">Bilgilerin yalnızca bu cihazda saklanır; hesabını istediğin zaman Ayarlar bölümünden güncelleyebilirsin.</p>
       <div class="field">
         <label>Adın (veya Takma Ad)</label>
         <input id="obName" type="text" placeholder="Örn: Emin">
@@ -313,9 +306,9 @@
     <div class="ob-step" data-step="2" style="display:none;">
       <h2 style="margin:0 0 8px;">Vücut Bilgilerin</h2>
       <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Güncel değerlerini gir; istediğin zaman Ayarlar'dan değiştirebilirsin.</p>
-      <div class="field"><label>Yaş</label><input id="obAge" type="number" placeholder="Örn: 27"></div>
-      <div class="field"><label>Boy (cm)</label><input id="obHeight" type="number" placeholder="Örn: 178"></div>
-      <div class="field"><label>Kilo (kg)</label><input id="obWeight" type="number" step="0.1" placeholder="Örn: 78"></div>
+      <div class="field"><label>Yaş</label><input id="obAge" type="number" min="13" max="110" placeholder="Örn: 27"></div>
+      <div class="field"><label>Boy (cm)</label><input id="obHeight" type="number" min="80" max="250" placeholder="Örn: 178"></div>
+      <div class="field"><label>Kilo (kg)</label><input id="obWeight" type="number" min="20" max="350" step="0.1" placeholder="Örn: 78"></div>
     </div>
 
     <!-- Adım 3: Hareket ve Hedef -->
@@ -379,7 +372,6 @@
         <svg id="headerDefaultIcon" width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M5 17C8 17 9 12 9 10M10 18C14 17 15 11 14 7M15 19C19 17 20 9 18 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
-        <img id="headerAvatarImg" src="" style="display:none;" alt="Profil" />
       </div>
       <div>
         <h1 id="headerBrandTitle">Ritm</h1>
@@ -472,17 +464,17 @@
         </div>
       </div>
       <div class="field">
-        <label>Yiyecek Adı (örn: menemen, tavuk döner, iskender)</label>
+        <label>Yiyecek adı</label>
         <input id="foodName" placeholder="Yemek veya yiyecek ara..." autocomplete="off" oninput="estimateFood()" />
-        <p style="font-size:11px;color:var(--muted);margin-top:5px;">Geniş çevrimdışı besin kataloğu · Değerler standart porsiyon için yaklaşık hesaptır.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:5px;">Besin değerleri standart porsiyon için yaklaşık değerlerdir. Tarif ve porsiyona göre değişebilir.</p>
       </div>
       <div class="estimate-hint" id="estimateHint"></div>
-      <div class="grid-3">
-        <div class="field"><label>Kalori</label><input id="foodCal" type="number" placeholder="0" /></div>
-        <div class="field"><label>Protein (g)</label><input id="foodP" type="number" placeholder="0" /></div>
-        <div class="field"><label>Karb (g)</label><input id="foodC" type="number" placeholder="0" /></div>
+      <div class="grid-2">
+        <div class="field"><label>Kalori (kcal)</label><input id="foodCal" type="number" min="0" max="10000" step="1" inputmode="numeric" placeholder="0" /></div>
+        <div class="field"><label>Protein (g)</label><input id="foodP" type="number" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0" /></div>
+        <div class="field"><label>Karbonhidrat (g)</label><input id="foodC" type="number" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0" /></div>
+        <div class="field"><label>Yağ (g)</label><input id="foodF" type="number" min="0" max="1000" step="0.1" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <input id="foodF" type="hidden" value="0" />
       <input id="foodEmoji" type="hidden" value="🍽️" />
       <button data-sfx="none" class="btn btn-primary btn-block" onclick="addFood()">Öğüne Kaydet</button>
     </div>
@@ -586,23 +578,16 @@
   <section class="page" id="page-settings">
     <div class="card">
       <div class="card-title">Yerel Hesap & Profil</div>
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-        <label for="uAvatarInput" style="width:64px; height:64px; border-radius:50%; background:var(--bg-elev); border:2px dashed var(--accent); display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0; margin:0;">
-          <img id="uAvatarPreview" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
-          <span id="uAvatarPlaceholder" style="font-size:10px; color:var(--accent-2); text-align:center; font-weight:700;">Foto<br>Değiş</span>
-        </label>
-        <input id="uAvatarInput" type="file" accept="image/*" style="display:none;" onchange="handleSettingsAvatar(event)">
-        <div style="flex:1;">
-          <label>Adın</label>
-          <input id="uName" type="text" placeholder="Adını yaz..." oninput="saveProfile()" />
-        </div>
+      <div class="field">
+        <label>Adın</label>
+        <input id="uName" type="text" maxlength="40" placeholder="Adını yaz..." onchange="saveProfile()" />
       </div>
       <div class="grid-2">
-        <div class="field"><label>Boy (cm)</label><input id="uHeight" type="number" oninput="saveProfile()" /></div>
-        <div class="field"><label>Kilo (kg)</label><input id="uWeight" type="number" oninput="saveProfile()" /></div>
+        <div class="field"><label>Boy (cm)</label><input id="uHeight" type="number" min="80" max="250" onchange="saveProfile()" /></div>
+        <div class="field"><label>Kilo (kg)</label><input id="uWeight" type="number" min="20" max="350" onchange="saveProfile()" /></div>
       </div>
       <div class="grid-2">
-        <div class="field"><label>Yaş</label><input id="uAge" type="number" oninput="saveProfile()" /></div>
+        <div class="field"><label>Yaş</label><input id="uAge" type="number" min="13" max="110" onchange="saveProfile()" /></div>
         <div class="field">
           <label>Cinsiyet</label>
           <select id="uGender" onchange="saveProfile()">
@@ -663,7 +648,7 @@
       <details>
         <summary>Gizlilik, KVKK ve Yasal Uyarı <span>▾</span></summary>
         <div class="legal-box">
-          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Girdiğiniz beslenme, spor, profil, fotoğraf ve plan verileri yalnızca cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır; hiçbir sunucuya aktarılmaz, üçüncü taraflarla paylaşılmaz ve işlenmez.<br><br>
+          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Beslenme, spor, profil ve plan bilgileriniz cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır. Verileriniz Ritm tarafından bir sunucuya gönderilmez; hesaplamalar cihazınızda yapılır.<br><br>
           <strong>Hukuki Sorumluluk Reddi:</strong> Uygulama içerisinde sunulan kalori, makro besin, egzersiz enerji harcaması (MET) ve Vücut Kitle İndeksi (VKİ) hesaplamaları yalnızca bilgilendirme amaçlı <em>yaklaşık tahminlerdir</em>. Bu değerler kesin sonuç niteliği taşımaz; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Beslenme ve egzersiz programlarınız için uzman bir hekime veya diyetisyene danışmanız önerilir.
         </div>
       </details>
@@ -707,7 +692,8 @@
 
 <script>
 const KEY = 'ritm_v3_state';
-const TODAY = new Date().toISOString().slice(0,10);
+const _localNow = new Date();
+const TODAY = `${_localNow.getFullYear()}-${String(_localNow.getMonth()+1).padStart(2,'0')}-${String(_localNow.getDate()).padStart(2,'0')}`;
 
 /* === SES MOTORU (Her eylem için tamamen farklı sesler) === */
 const RitmSFX = {
@@ -1016,16 +1002,41 @@ const SPORTS = [
 ];
 
 /* Ezbere veri yok: tüm değerler sıfırdan başlar */
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+let state;
+try {
+  state = JSON.parse(localStorage.getItem(KEY) || 'null');
+} catch (err) {
+  console.error('Ritm kayıtları okunamadı:', err);
+  state = null;
+}
+state = state || {
   onboarded: false,
   prefs: { theme:'dark', accent:'ocean', card:'rounded' },
-  profile: { name:'', avatar:'', height:0, weight:0, age:0, gender:'' },
+  profile: { name:'', height:0, weight:0, age:0, gender:'' },
   goals: { cal:2000, water:2500, sport:400 },
   water: 0,
+  dailyDate: TODAY,
   foods: [],
   workouts: [],
   plans: []
 };
+state.prefs = { theme:'dark', accent:'ocean', card:'rounded', ...(state.prefs || {}) };
+state.profile = { name:'', height:0, weight:0, age:0, gender:'', ...(state.profile || {}) };
+delete state.profile.avatar;
+state.goals = { cal:2000, water:2500, sport:400, ...(state.goals || {}) };
+state.foods = Array.isArray(state.foods) ? state.foods : [];
+state.workouts = Array.isArray(state.workouts) ? state.workouts : [];
+state.plans = Array.isArray(state.plans) ? state.plans : [];
+// Eski sürüm kayıtlarını bugüne bağla; yeni kayıtlar kendi tarihleriyle saklanır.
+state.foods.forEach(item => { if (!item.date) item.date = TODAY; });
+state.workouts.forEach(item => { if (!item.date) item.date = TODAY; });
+if (!state.dailyDate) state.dailyDate = TODAY;
+else if (state.dailyDate !== TODAY) { state.water = 0; state.dailyDate = TODAY; }
+function todayFoods() { return state.foods.filter(item => item.date === TODAY); }
+function todayWorkouts() { return state.workouts.filter(item => item.date === TODAY); }
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 
 let currentTab = 'diet';
 let selectedSport = SPORTS[0];
@@ -1040,7 +1051,7 @@ function save() {
     return true;
   } catch (err) {
     console.error('Ritm kayıt hatası:', err);
-    toast('Kayıt yapılamadı. Fotoğrafı daha küçük seçip tekrar dene.');
+    toast('Kayıt yapılamadı. Cihazında yeterli depolama alanı olduğundan emin ol.');
     return false;
   }
 }
@@ -1057,22 +1068,15 @@ function norm(s) {
 function updateHeaderBrand() {
   const name = state.profile.name ? state.profile.name : 'Ritm';
   document.getElementById('headerBrandTitle').textContent = name;
-  const img = document.getElementById('headerAvatarImg');
-  const def = document.getElementById('headerDefaultIcon');
-  if (state.profile.avatar) {
-    img.src = state.profile.avatar; img.style.display = 'block'; def.style.display = 'none';
-  } else {
-    img.style.display = 'none'; def.style.display = 'block';
-  }
 }
 
 function updateHeaderPill() {
   const pill = document.getElementById('energyPill');
   const val = document.getElementById('headerKcalVal');
   if (currentTab === 'diet') {
-    pill.classList.remove('hidden'); val.textContent = state.foods.reduce((a,b)=>a+b.cal,0);
+    pill.classList.remove('hidden'); val.textContent = todayFoods().reduce((a,b)=>a+b.cal,0);
   } else if (currentTab === 'sport') {
-    pill.classList.remove('hidden'); val.textContent = state.workouts.reduce((a,b)=>a+b.kcal,0);
+    pill.classList.remove('hidden'); val.textContent = todayWorkouts().reduce((a,b)=>a+b.kcal,0);
   } else {
     pill.classList.add('hidden');
   }
@@ -1124,56 +1128,7 @@ function switchTab(tab) {
 
 /* === ONBOARDING (Yerel Hesap Kurulumu) === */
 let obStep = 1;
-let obTemp = { name:'', avatar:'', gender:'' };
-function compressAvatarFile(file) {
-  return new Promise((resolve, reject) => {
-    if (!file || !file.type || !file.type.startsWith('image/')) {
-      reject(new Error('Geçerli bir görsel seçilmedi.'));
-      return;
-    }
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Fotoğraf okunamadı.'));
-    reader.onload = () => {
-      const image = new Image();
-      image.onerror = () => reject(new Error('Fotoğraf açılamadı.'));
-      image.onload = () => {
-        const maxSide = 512;
-        const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(image.width * ratio));
-        canvas.height = Math.max(1, Math.round(image.height * ratio));
-        const ctx = canvas.getContext('2d');
-        if (!ctx) { reject(new Error('Fotoğraf işlenemedi.')); return; }
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-        try {
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        } catch (err) { reject(err); }
-      };
-      image.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-async function handleObAvatar(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  try {
-    obTemp.avatar = await compressAvatarFile(file);
-    const img = document.getElementById('obAvatarPreview');
-    img.onload = () => { img.style.display = 'block'; };
-    img.src = obTemp.avatar;
-    img.style.display = 'block';
-    document.getElementById('obAvatarPlaceholder').style.display = 'none';
-    toast('Profil fotoğrafı eklendi');
-  } catch (err) {
-    console.error(err);
-    toast('Fotoğraf yüklenemedi. Başka bir görsel dene.');
-  } finally {
-    e.target.value = '';
-  }
-}
+let obTemp = { name:'', gender:'' };
 function selectObGender(g, el) {
   obTemp.gender = g; RitmSFX.click();
   document.querySelectorAll('.ob-choice').forEach(b => b.style.borderColor = '#334155');
@@ -1210,15 +1165,16 @@ function obNext() {
     if (!obTemp.gender) return toast('Lütfen cinsiyet seç');
   }
   if (obStep === 2) {
-    if (!+document.getElementById('obAge').value || !+document.getElementById('obHeight').value || !+document.getElementById('obWeight').value) {
-      return toast('Lütfen yaş, boy ve kilonu gir');
+    const age = +document.getElementById('obAge').value, height = +document.getElementById('obHeight').value, weight = +document.getElementById('obWeight').value;
+    if (!age || !height || !weight || age < 13 || age > 110 || height < 80 || height > 250 || weight < 20 || weight > 350) {
+      return toast('Yaş, boy ve kilo değerlerini kontrol et.');
     }
   }
   if (obStep < 4) {
     RitmSFX.pageFlip(); obStep++; renderObStep();
   } else {
     state.onboarded = true;
-    state.profile = { name: obTemp.name, avatar: obTemp.avatar, age: obTemp.age, height: obTemp.height, weight: obTemp.weight, gender: obTemp.gender };
+    state.profile = { name: obTemp.name, age: obTemp.age, height: obTemp.height, weight: obTemp.weight, gender: obTemp.gender };
     state.goals = { cal: obTemp.cal, water: obTemp.water, sport: obTemp.sport };
     save();
     document.getElementById('onboardingOverlay').style.display = 'none';
@@ -1272,20 +1228,24 @@ function estimateFood() {
 }
 function addFood() {
   const name = document.getElementById('foodName').value.trim();
-  const cal = parseInt(document.getElementById('foodCal').value || 0, 10);
-  if (!name || cal <= 0) return toast('Yiyecek adı ve kalori girin');
+  const cal = Number(document.getElementById('foodCal').value || 0);
+  const protein = Number(document.getElementById('foodP').value || 0);
+  const carbs = Number(document.getElementById('foodC').value || 0);
+  const fat = Number(document.getElementById('foodF').value || 0);
+  if (!name || !Number.isFinite(cal) || cal <= 0) return toast('Yiyecek adı ve geçerli kalori değeri gir.');
+  if ([protein, carbs, fat].some(v => !Number.isFinite(v) || v < 0 || v > 1000) || cal > 10000) return toast('Besin değerlerini kontrol et.');
   state.foods.unshift({
-    id: Date.now(), meal: document.getElementById('mealType').value, name,
-    cal, p: parseInt(document.getElementById('foodP').value||0,10),
-    c: parseInt(document.getElementById('foodC').value||0,10),
-    f: parseInt(document.getElementById('foodF').value||0,10),
+    id: Date.now(), date: TODAY, meal: document.getElementById('mealType').value, name: name.slice(0,80),
+    cal: Math.round(cal), p: Math.round(protein * 10) / 10,
+    c: Math.round(carbs * 10) / 10,
+    f: Math.round(fat * 10) / 10,
     emoji: document.getElementById('foodEmoji').value || '🍽️'
   });
   document.getElementById('foodName').value = '';
   clearFoodFields();
   document.getElementById('estimateHint').className = 'estimate-hint';
   save(); renderDiet();
-  const total = state.foods.reduce((a,b)=>a+b.cal,0);
+  const total = todayFoods().reduce((a,b)=>a+b.cal,0);
   if (total >= state.goals.cal && !celebrated.cal) { celebrated.cal = true; launchConfetti(); toast('Günlük kalori hedefine ulaştın! 🎉'); }
   else { RitmSFX.foodAdd(); }
 }
@@ -1313,10 +1273,10 @@ function addWater(delta) {
 }
 
 function renderDiet() {
-  const cal = state.foods.reduce((a,b)=>a+b.cal,0);
-  const p = state.foods.reduce((a,b)=>a+b.p,0);
-  const c = state.foods.reduce((a,b)=>a+b.c,0);
-  const f = state.foods.reduce((a,b)=>a+b.f,0);
+  const cal = todayFoods().reduce((a,b)=>a+b.cal,0);
+  const p = todayFoods().reduce((a,b)=>a+b.p,0);
+  const c = todayFoods().reduce((a,b)=>a+b.c,0);
+  const f = todayFoods().reduce((a,b)=>a+b.f,0);
   document.getElementById('calEaten').textContent = cal;
   document.getElementById('calGoalLbl').textContent = state.goals.cal;
   document.getElementById('pVal').textContent = p + 'g';
@@ -1330,14 +1290,14 @@ function renderDiet() {
   document.getElementById('waterVal').textContent = state.water;
   document.getElementById('waterGoalLbl').textContent = state.goals.water;
   document.getElementById('waterLevel').style.height = Math.min(100, state.water / Math.max(1, state.goals.water) * 100) + '%';
-  document.getElementById('foodCount').textContent = state.foods.length + ' kayıt';
-  document.getElementById('foodList').innerHTML = state.foods.length ? state.foods.map(x => `
+  document.getElementById('foodCount').textContent = todayFoods().length + ' kayıt';
+  document.getElementById('foodList').innerHTML = todayFoods().length ? todayFoods().map(x => `
     <div class="food-item">
       <div class="food-avatar">${x.emoji}</div>
-      <div class="food-meta"><h4>${x.name}</h4><p>${x.meal} · P:${x.p}g K:${x.c}g Y:${x.f}g</p></div>
+      <div class="food-meta"><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.meal)} · P:${x.p}g K:${x.c}g Y:${x.f}g</p></div>
       <div class="food-cal">${x.cal} kcal</div>
       <button class="btn btn-danger btn-sm" onclick="deleteFood(${x.id})">×</button>
-    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Henüz öğün eklenmedi.</p>';
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Bugün henüz öğün eklemedin. Öğünlerini ekledikçe günlük toplamın burada görünecek.</p>';
   updateHeaderPill();
 }
 
@@ -1362,26 +1322,26 @@ function updateSportEstimate() {
 function logWorkout() {
   const min = parseInt(document.getElementById('sportMin').value, 10);
   const kcal = updateSportEstimate();
-  state.workouts.unshift({ id:Date.now(), name:selectedSport.name, emoji:selectedSport.emoji, min, kcal });
+  state.workouts.unshift({ id:Date.now(), date:TODAY, name:selectedSport.name, emoji:selectedSport.emoji, min, kcal });
   save(); renderWorkouts();
   const pill = document.getElementById('energyPill'), flame = document.getElementById('flameBadge');
   pill.classList.remove('bump'); flame.classList.remove('active'); void pill.offsetWidth;
   pill.classList.add('bump'); flame.classList.add('active');
-  const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
+  const burned = todayWorkouts().reduce((a,b)=>a+b.kcal,0);
   if (burned >= state.goals.sport && !celebrated.sport) { celebrated.sport = true; launchConfetti(); toast('Spor hedefini tamamladın! 🔥'); }
   else { RitmSFX.workout(); }
 }
 function renderWorkouts() {
-  const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
+  const burned = todayWorkouts().reduce((a,b)=>a+b.kcal,0);
   document.getElementById('sportBurnedBig').textContent = burned;
   document.getElementById('sportGoalText').textContent = state.goals.sport + ' kcal';
   document.getElementById('sportBar').style.width = Math.min(100, burned / Math.max(1, state.goals.sport) * 100) + '%';
-  document.getElementById('workoutList').innerHTML = state.workouts.length ? state.workouts.map(w => `
+  document.getElementById('workoutList').innerHTML = todayWorkouts().length ? todayWorkouts().map(w => `
     <div class="food-item">
       <div class="food-avatar">${w.emoji}</div>
-      <div class="food-meta"><h4>${w.name}</h4><p>${w.min} dakika</p></div>
+      <div class="food-meta"><h4>${escapeHtml(w.name)}</h4><p>${w.min} dakika</p></div>
       <div class="food-cal">${w.kcal} kcal</div>
-    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Bugün antrenman kaydı yok.</p>';
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px;">Bugün henüz antrenman eklemedin. Hareketlerini kaydederek günlük ilerlemeni takip edebilirsin.</p>';
   updateHeaderPill();
 }
 
@@ -1390,10 +1350,11 @@ function addPlan() {
   const title = document.getElementById('planTitle').value.trim();
   const date = document.getElementById('planDate').value || TODAY;
   if (!title) return toast('Plan başlığı yazın');
+  if (title.length > 80) return toast('Plan başlığı en fazla 80 karakter olabilir.');
   state.plans.push({
-    id: Date.now(), title, date,
+    id: Date.now(), title: title.slice(0,80), date,
     time: document.getElementById('planTime').value || '19:00',
-    loc: document.getElementById('planLoc').value.trim(),
+    loc: document.getElementById('planLoc').value.trim().slice(0,80),
     cat: document.getElementById('planCat').value, done: false
   });
   document.getElementById('planTitle').value = '';
@@ -1412,11 +1373,11 @@ function renderPlans() {
     <div class="plan-item ${p.done?'done':''}">
       <div class="plan-emoji">${p.cat}</div>
       <div style="flex:1;">
-        <h4>${p.title}</h4>
-        <p style="font-size:12px;color:var(--muted);margin-top:2px;">${p.date} · ${p.time}${p.loc ? ' · ' + p.loc : ''}</p>
+        <h4>${escapeHtml(p.title)}</h4>
+        <p style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(p.date)} · ${escapeHtml(p.time)}${p.loc ? ' · ' + escapeHtml(p.loc) : ''}</p>
       </div>
       <button class="btn btn-ghost btn-sm" onclick="togglePlan(${p.id})">${p.done?'↩':'✓'}</button>
-    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;">Henüz plan yok.</p>';
+    </div>`).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;">Henüz plan eklemedin. Yeni bir plan oluşturarak takvimini düzenleyebilirsin.</p>';
 }
 function exportICS() {
   if (!state.plans.length) return toast('Aktarılacak plan yok');
@@ -1457,32 +1418,11 @@ function renderCalendar() {
   document.getElementById('selectedDayTitle').textContent = `${selectedCalDate} Planları`;
   const list = state.plans.filter(p => p.date === selectedCalDate);
   document.getElementById('selectedDayPlans').innerHTML = list.length ? list.map(p => `
-    <div class="plan-item"><div class="plan-emoji">${p.cat}</div><div><h4>${p.title}</h4><p style="font-size:12px;color:var(--muted);">${p.time} ${p.loc?'· '+p.loc:''}</p></div></div>`).join('')
-    : '<p style="font-size:13px;color:var(--muted);">Bu günde kayıtlı plan yok.</p>';
+    <div class="plan-item"><div class="plan-emoji">${p.cat}</div><div><h4>${escapeHtml(p.title)}</h4><p style="font-size:12px;color:var(--muted);">${escapeHtml(p.time)} ${p.loc?'· '+escapeHtml(p.loc):''}</p></div></div>`).join('')
+    : '<p style="font-size:13px;color:var(--muted);">Bu gün için plan bulunmuyor.</p>';
 }
 
 /* Profile & Goals */
-async function handleSettingsAvatar(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  try {
-    const compressed = await compressAvatarFile(file);
-    const previous = state.profile.avatar;
-    state.profile.avatar = compressed;
-    if (save()) {
-      loadSettings();
-      updateHeaderBrand();
-      toast('Profil fotoğrafı güncellendi');
-    } else {
-      state.profile.avatar = previous;
-    }
-  } catch (err) {
-    console.error(err);
-    toast('Fotoğraf yüklenemedi. Başka bir görsel dene.');
-  } finally {
-    e.target.value = '';
-  }
-}
 function loadSettings() {
   document.getElementById('uName').value = state.profile.name || '';
   document.getElementById('uHeight').value = state.profile.height || '';
@@ -1492,16 +1432,19 @@ function loadSettings() {
   document.getElementById('gCal').value = state.goals.cal;
   document.getElementById('gWater').value = state.goals.water;
   document.getElementById('gSport').value = state.goals.sport;
-  const av = document.getElementById('uAvatarPreview'), ph = document.getElementById('uAvatarPlaceholder');
-  if (state.profile.avatar) { av.src = state.profile.avatar; av.style.display = 'block'; ph.style.display = 'none'; }
-  else { av.style.display = 'none'; ph.style.display = 'block'; }
   calcBMI();
 }
 function saveProfile() {
-  state.profile.name = (document.getElementById('uName').value || '').trim();
-  state.profile.height = parseFloat(document.getElementById('uHeight').value || 0);
-  state.profile.weight = parseFloat(document.getElementById('uWeight').value || 0);
-  state.profile.age = parseInt(document.getElementById('uAge').value || 0, 10);
+  const height = parseFloat(document.getElementById('uHeight').value || 0);
+  const weight = parseFloat(document.getElementById('uWeight').value || 0);
+  const age = parseInt(document.getElementById('uAge').value || 0, 10);
+  if ((height && (height < 80 || height > 250)) || (weight && (weight < 20 || weight > 350)) || (age && (age < 13 || age > 110))) {
+    return toast('Boy, kilo veya yaş değerini kontrol et.');
+  }
+  state.profile.name = (document.getElementById('uName').value || '').trim().slice(0,40);
+  state.profile.height = height || 0;
+  state.profile.weight = weight || 0;
+  state.profile.age = age || 0;
   state.profile.gender = document.getElementById('uGender').value;
   save(); calcBMI(); updateSportEstimate(); updateHeaderBrand();
 }
@@ -1516,16 +1459,22 @@ function calcBMI() {
   document.getElementById('bmiResult').textContent = `${bmi.toFixed(1)} · ${lbl}`;
 }
 function saveGoals() {
-  state.goals.cal = parseInt(document.getElementById('gCal').value || 2000, 10);
-  state.goals.water = parseInt(document.getElementById('gWater').value || 2500, 10);
-  state.goals.sport = parseInt(document.getElementById('gSport').value || 400, 10);
-  save(); renderDiet(); renderWorkouts(); toast('Hedefler güncellendi');
+  const cal = Number(document.getElementById('gCal').value || 0);
+  const water = Number(document.getElementById('gWater').value || 0);
+  const sport = Number(document.getElementById('gSport').value || 0);
+  if (![cal, water, sport].every(Number.isFinite) || cal < 500 || cal > 10000 || water < 250 || water > 10000 || sport < 0 || sport > 5000) {
+    toast('Kalori, su ve spor hedeflerini kontrol et.');
+    loadSettings();
+    return;
+  }
+  state.goals = { ...state.goals, cal:Math.round(cal), water:Math.round(water), sport:Math.round(sport) };
+  if (save()) { renderDiet(); renderWorkouts(); toast('Hedefler güncellendi'); }
 }
 function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_yedek.json'; a.click();
 }
-function resetAll() { localStorage.removeItem(KEY); location.reload(); }
+function resetAll() { if (!confirm('Tüm Ritm verileri silinecek. Devam etmek istiyor musun?')) return; localStorage.removeItem(KEY); location.reload(); }
 
 /* Timer */
 let tMode = 'sw', tSec = 0, tInt = null;
@@ -1558,7 +1507,7 @@ function resetTimer() {
 /* Init + Her Açılışta Splash Ekranı */
 document.getElementById('headerDate').textContent = new Date().toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' });
 document.getElementById('planDate').value = TODAY;
-applyPrefs(); updateHeaderBrand(); loadSettings(); renderDiet(); renderSportGrid(); renderWorkouts(); renderPlans(); renderCalendar(); updateHeaderPill();
+save(); applyPrefs(); updateHeaderBrand(); loadSettings(); renderDiet(); renderSportGrid(); renderWorkouts(); renderPlans(); renderCalendar(); updateHeaderPill();
 
 (function startSplash() {
   const splash = document.getElementById('firstSplash');
