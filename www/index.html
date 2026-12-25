@@ -88,7 +88,7 @@
     display: grid; place-items: center; overflow: hidden;
     box-shadow: 0 6px 18px var(--accent-soft); flex-shrink: 0;
   }
-  .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-icon img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
   .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
   .brand p { font-size: 11px; color: var(--muted); font-weight: 500; }
 
@@ -272,8 +272,8 @@
       <path d="M40 48C52 44 54 24 48 12" stroke="white" stroke-width="6" stroke-linecap="round"/>
     </svg>
   </div>
-  <div style="font-size:30px; font-weight:800; letter-spacing:1px;">Ritm</div>
-  <div id="splashTimer" style="margin-top:12px; font-size:13px; color:rgba(255,255,255,0.78); font-weight:600;">Açılıyor...</div>
+  <div id="splashTimer" style="margin-top:2px; font-size:13px; color:rgba(255,255,255,0.82); font-weight:700; letter-spacing:.2px;">Yükleniyor...</div>
+  <div style="font-size:30px; font-weight:800; letter-spacing:1px; margin-top:10px;">Ritm</div>
 </div>
 
 <!-- İLK AÇILIŞ YEREL HESAP KURULUM SİHİRBAZI -->
@@ -473,7 +473,8 @@
       </div>
       <div class="field">
         <label>Yiyecek Adı (örn: menemen, tavuk döner, iskender)</label>
-        <input id="foodName" placeholder="En az 3 harf yazın..." oninput="estimateFood()" />
+        <input id="foodName" placeholder="Yemek veya yiyecek ara..." autocomplete="off" oninput="estimateFood()" />
+        <p style="font-size:11px;color:var(--muted);margin-top:5px;">Geniş çevrimdışı besin kataloğu · Değerler standart porsiyon için yaklaşık hesaptır.</p>
       </div>
       <div class="estimate-hint" id="estimateHint"></div>
       <div class="grid-3">
@@ -820,60 +821,189 @@ function toggleSFX() {
 }
 
 const FOOD_DB = [
-  { keys:['yumurta','haslanmis yumurta'], name:'Haşlanmış Yumurta (2 adet)', cal:155, p:13, c:1, f:11, emoji:'🍳' },
-  { keys:['omlet'], name:'Peynirli Omlet', cal:240, p:16, c:2, f:19, emoji:'🍳' },
-  { keys:['menemen'], name:'Menemen', cal:220, p:12, c:10, f:15, emoji:'🥘' },
-  { keys:['sucuklu yumurta','sucuk'], name:'Sucuklu Yumurta', cal:320, p:18, c:2, f:26, emoji:'🍳' },
-  { keys:['peynir','beyaz peynir'], name:'Beyaz Peynir', cal:90, p:6, c:1, f:7, emoji:'🧀' },
-  { keys:['kasar','kaşar peynir'], name:'Kaşar Peyniri', cal:110, p:8, c:1, f:8, emoji:'🧀' },
-  { keys:['zeytin'], name:'Zeytin (8-10 adet)', cal:45, p:0, c:1, f:4, emoji:'🫒' },
-  { keys:['simit'], name:'Simit', cal:275, p:9, c:52, f:3, emoji:'🥯' },
-  { keys:['pogaca','poğaça'], name:'Poğaça', cal:290, p:7, c:34, f:14, emoji:'🥐' },
-  { keys:['tost','kasarli tost','kaşarlı tost'], name:'Kaşarlı Tost', cal:340, p:14, c:38, f:14, emoji:'🥪' },
-  { keys:['karisik tost','karışık tost'], name:'Karışık Tost', cal:410, p:19, c:38, f:20, emoji:'🥪' },
-  { keys:['yulaf','yulaf ezmesi'], name:'Yulaf Ezmesi (Sütlü)', cal:250, p:10, c:38, f:6, emoji:'🥣' },
-  { keys:['ekmek','tam bugday ekmek'], name:'Ekmek (2 dilim)', cal:135, p:5, c:26, f:1, emoji:'🍞' },
-  { keys:['mercimek','mercimek corbasi','mercimek çorbası'], name:'Mercimek Çorbası', cal:140, p:8, c:20, f:3, emoji:'🍲' },
-  { keys:['ezogelin'], name:'Ezogelin Çorbası', cal:150, p:6, c:22, f:4, emoji:'🍲' },
-  { keys:['yayla','yayla corbasi'], name:'Yayla Çorbası', cal:120, p:5, c:14, f:5, emoji:'🍲' },
-  { keys:['tarhana'], name:'Tarhana Çorbası', cal:135, p:5, c:21, f:3, emoji:'🍲' },
-  { keys:['tavuk suyu','tavuk corbasi'], name:'Tavuk Suyu Çorba', cal:110, p:9, c:10, f:4, emoji:'🍲' },
-  { keys:['tavuk doner','tavuk dürüm','tavuk durum'], name:'Tavuk Döner Dürüm', cal:490, p:29, c:46, f:20, emoji:'🥙' },
-  { keys:['et doner','et dürüm','doner','dürüm'], name:'Et Döner Dürüm', cal:560, p:31, c:45, f:28, emoji:'🥙' },
-  { keys:['iskender'], name:'İskender Kebap', cal:780, p:42, c:62, f:40, emoji:'🥩' },
-  { keys:['adana','urfa','kebap'], name:'Adana/Urfa Kebap (Porsiyon)', cal:540, p:36, c:28, f:32, emoji:'🍢' },
-  { keys:['lahmacun'], name:'Lahmacun', cal:230, p:11, c:30, f:7, emoji:'🫓' },
-  { keys:['pide','kiymali pide','kıymalı pide'], name:'Kıymalı Pide', cal:520, p:22, c:60, f:21, emoji:'🫓' },
-  { keys:['kofte','köfte','izgara kofte'], name:'Izgara Köfte (Porsiyon)', cal:360, p:28, c:8, f:24, emoji:'🥩' },
-  { keys:['izgara tavuk','tavuk gogsu','tavuk göğsü','tavuk'], name:'Izgara Tavuk Göğsü', cal:220, p:40, c:0, f:5, emoji:'🍗' },
-  { keys:['tavuk sote'], name:'Tavuk Sote', cal:280, p:32, c:8, f:13, emoji:'🍗' },
-  { keys:['kuru fasulye','kurufasulye'], name:'Kuru Fasulye', cal:250, p:14, c:34, f:6, emoji:'🫘' },
-  { keys:['nohut'], name:'Nohut Yemeği', cal:240, p:12, c:32, f:7, emoji:'🥘' },
-  { keys:['karniyarik','karnıyarık'], name:'Karnıyarık', cal:320, p:16, c:14, f:22, emoji:'🍆' },
-  { keys:['mantı','manti'], name:'Mantı (Yoğurtlu)', cal:430, p:18, c:58, f:14, emoji:'🥟' },
-  { keys:['balik','balık','somon','levrek'], name:'Izgara Balık', cal:290, p:34, c:0, f:17, emoji:'🐟' },
-  { keys:['ton baligi','ton balığı'], name:'Ton Balığı (Konserve)', cal:180, p:28, c:0, f:7, emoji:'🐟' },
-  { keys:['pilav','pirinc pilavi','pirinç pilavı'], name:'Pirinç Pilavı', cal:260, p:4, c:46, f:6, emoji:'🍚' },
-  { keys:['bulgur','bulgur pilavi'], name:'Bulgur Pilavı', cal:210, p:6, c:38, f:4, emoji:'🍚' },
-  { keys:['makarna','spagetti'], name:'Makarna', cal:310, p:10, c:56, f:5, emoji:'🍝' },
-  { keys:['burger','hamburger','cheeseburger'], name:'Hamburger', cal:520, p:26, c:42, f:26, emoji:'🍔' },
-  { keys:['pizza'], name:'Pizza (2 dilim)', cal:480, p:20, c:56, f:19, emoji:'🍕' },
-  { keys:['patates','patates kizartmasi'], name:'Patates Kızartması', cal:310, p:4, c:40, f:15, emoji:'🍟' },
-  { keys:['cigkofte','çiğköfte','çiğ köfte'], name:'Çiğ Köfte Dürüm', cal:320, p:8, c:58, f:6, emoji:'🌯' },
-  { keys:['salata','coban salata','çoban salata','sezar'], name:'Salata', cal:95, p:2, c:10, f:5, emoji:'🥗' },
-  { keys:['yogurt','yoğurt'], name:'Yoğurt (1 kase)', cal:110, p:6, c:8, f:6, emoji:'🫙' },
-  { keys:['elma'], name:'Elma', cal:95, p:0, c:25, f:0, emoji:'🍎' },
-  { keys:['muz'], name:'Muz', cal:105, p:1, c:27, f:0, emoji:'🍌' },
-  { keys:['portakal','mandalina'], name:'Portakal', cal:65, p:1, c:16, f:0, emoji:'🍊' },
-  { keys:['badem','ceviz','kuruyemis','kuruyemiş'], name:'Kuruyemiş (1 avuç)', cal:170, p:5, c:6, f:15, emoji:'🥜' },
-  { keys:['baklava'], name:'Baklava (2 dilim)', cal:330, p:5, c:42, f:16, emoji:'🍯' },
-  { keys:['sutlac','sütlaç'], name:'Sütlaç', cal:260, p:6, c:46, f:6, emoji:'🍮' },
-  { keys:['ekler'], name:'Ekler (2 adet)', cal:280, p:5, c:30, f:16, emoji:'🧁' },
-  { keys:['ayran'], name:'Ayran (1 bardak)', cal:75, p:4, c:6, f:4, emoji:'🥛' },
-  { keys:['kahve','americano','filtre kahve','turk kahvesi'], name:'Sade Kahve', cal:5, p:0, c:1, f:0, emoji:'☕' },
-  { keys:['latte','cappuccino','sutlu kahve'], name:'Latte / Sütlü Kahve', cal:120, p:6, c:10, f:6, emoji:'☕' },
-  { keys:['cay','çay'], name:'Şekersiz Çay', cal:2, p:0, c:0, f:0, emoji:'🍵' },
-  { keys:['kola','gazoz'], name:'Gazlı İçecek (1 kutu)', cal:140, p:0, c:35, f:0, emoji:'🥤' }
+  { keys:["yumurta", "haslanmis yumurta", "haşlanmış yumurta"], name:"Haşlanmış Yumurta (1 adet)", cal:78, p:6, c:1, f:5, emoji:"🍳" },
+  { keys:["2 yumurta", "iki yumurta"], name:"Haşlanmış Yumurta (2 adet)", cal:155, p:13, c:1, f:11, emoji:"🍳" },
+  { keys:["sahanda yumurta"], name:"Sahanda Yumurta (2 adet)", cal:210, p:13, c:1, f:17, emoji:"🍳" },
+  { keys:["omlet", "peynirli omlet"], name:"Peynirli Omlet", cal:240, p:16, c:2, f:19, emoji:"🍳" },
+  { keys:["sebzeli omlet"], name:"Sebzeli Omlet", cal:190, p:13, c:7, f:12, emoji:"🍳" },
+  { keys:["menemen"], name:"Menemen", cal:220, p:12, c:10, f:15, emoji:"🥘" },
+  { keys:["sucuklu yumurta", "sucuk"], name:"Sucuklu Yumurta", cal:320, p:18, c:2, f:26, emoji:"🍳" },
+  { keys:["peynir", "beyaz peynir"], name:"Beyaz Peynir (30 g)", cal:80, p:5, c:1, f:6, emoji:"🧀" },
+  { keys:["kasar", "kaşar", "kaşar peyniri"], name:"Kaşar Peyniri (30 g)", cal:110, p:8, c:1, f:8, emoji:"🧀" },
+  { keys:["lor", "lor peyniri"], name:"Lor Peyniri (100 g)", cal:95, p:18, c:3, f:1, emoji:"🧀" },
+  { keys:["zeytin", "siyah zeytin", "yesil zeytin"], name:"Zeytin (10 adet)", cal:50, p:0, c:2, f:5, emoji:"🫒" },
+  { keys:["simit"], name:"Simit (1 adet)", cal:275, p:9, c:52, f:3, emoji:"🥯" },
+  { keys:["pogaca", "poğaça"], name:"Poğaça (1 adet)", cal:290, p:7, c:34, f:14, emoji:"🥐" },
+  { keys:["acma", "açma"], name:"Açma (1 adet)", cal:330, p:7, c:39, f:16, emoji:"🥐" },
+  { keys:["su boregi", "su böreği"], name:"Su Böreği (1 dilim)", cal:330, p:11, c:30, f:18, emoji:"🥧" },
+  { keys:["borek", "börek"], name:"Börek (1 dilim)", cal:300, p:8, c:32, f:15, emoji:"🥧" },
+  { keys:["tost", "kasarli tost", "kaşarlı tost"], name:"Kaşarlı Tost", cal:340, p:14, c:38, f:14, emoji:"🥪" },
+  { keys:["karisik tost", "karışık tost"], name:"Karışık Tost", cal:410, p:19, c:38, f:20, emoji:"🥪" },
+  { keys:["yulaf", "yulaf ezmesi"], name:"Yulaf Ezmesi (50 g, su ile)", cal:190, p:7, c:33, f:4, emoji:"🥣" },
+  { keys:["sutlu yulaf", "sütlü yulaf"], name:"Sütlü Yulaf (1 kase)", cal:250, p:10, c:38, f:6, emoji:"🥣" },
+  { keys:["ekmek", "2 dilim ekmek", "beyaz ekmek"], name:"Ekmek (2 dilim)", cal:135, p:5, c:26, f:1, emoji:"🍞" },
+  { keys:["tam bugday ekmek", "tam buğday ekmek"], name:"Tam Buğday Ekmek (2 dilim)", cal:140, p:6, c:25, f:2, emoji:"🍞" },
+  { keys:["kepekli ekmek"], name:"Kepekli Ekmek (2 dilim)", cal:130, p:6, c:23, f:2, emoji:"🍞" },
+  { keys:["pankek", "pancake"], name:"Pankek (2 adet)", cal:260, p:7, c:38, f:8, emoji:"🥞" },
+  { keys:["krep"], name:"Krep (1 adet)", cal:150, p:5, c:18, f:6, emoji:"🥞" },
+  { keys:["bal"], name:"Bal (1 yemek kaşığı)", cal:64, p:0, c:17, f:0, emoji:"🍯" },
+  { keys:["recel", "reçel"], name:"Reçel (1 yemek kaşığı)", cal:50, p:0, c:13, f:0, emoji:"🍓" },
+  { keys:["fistik ezmesi", "fıstık ezmesi"], name:"Fıstık Ezmesi (1 yemek kaşığı)", cal:95, p:4, c:3, f:8, emoji:"🥜" },
+  { keys:["mercimek", "mercimek corbasi", "mercimek çorbası"], name:"Mercimek Çorbası (1 kase)", cal:140, p:8, c:20, f:3, emoji:"🍲" },
+  { keys:["ezogelin", "ezogelin corbasi"], name:"Ezogelin Çorbası (1 kase)", cal:150, p:6, c:22, f:4, emoji:"🍲" },
+  { keys:["yayla", "yayla corbasi"], name:"Yayla Çorbası (1 kase)", cal:120, p:5, c:14, f:5, emoji:"🍲" },
+  { keys:["tarhana", "tarhana corbasi"], name:"Tarhana Çorbası (1 kase)", cal:135, p:5, c:21, f:3, emoji:"🍲" },
+  { keys:["tavuk suyu", "tavuk corbasi", "tavuk çorbası"], name:"Tavuk Suyu Çorbası", cal:110, p:9, c:10, f:4, emoji:"🍲" },
+  { keys:["domates corbasi", "domates çorbası"], name:"Domates Çorbası", cal:120, p:3, c:18, f:4, emoji:"🍅" },
+  { keys:["mantar corbasi", "mantar çorbası"], name:"Mantar Çorbası", cal:160, p:4, c:12, f:10, emoji:"🍲" },
+  { keys:["iskembe", "işkembe", "iskembe corbasi"], name:"İşkembe Çorbası", cal:180, p:14, c:8, f:10, emoji:"🍲" },
+  { keys:["dugun corbasi", "düğün çorbası"], name:"Düğün Çorbası", cal:170, p:10, c:12, f:9, emoji:"🍲" },
+  { keys:["sehriye corbasi", "şehriye çorbası"], name:"Şehriye Çorbası", cal:130, p:4, c:20, f:3, emoji:"🍲" },
+  { keys:["sebze corbasi", "sebze çorbası"], name:"Sebze Çorbası", cal:100, p:3, c:16, f:3, emoji:"🍲" },
+  { keys:["tavuk doner", "tavuk döner", "tavuk dürüm", "tavuk durum"], name:"Tavuk Döner Dürüm", cal:490, p:29, c:46, f:20, emoji:"🥙" },
+  { keys:["et doner", "et döner", "et dürüm", "doner dürüm"], name:"Et Döner Dürüm", cal:560, p:31, c:45, f:28, emoji:"🥙" },
+  { keys:["tavuk doner porsiyon"], name:"Tavuk Döner Porsiyon", cal:430, p:35, c:28, f:18, emoji:"🥙" },
+  { keys:["et doner porsiyon"], name:"Et Döner Porsiyon", cal:520, p:34, c:25, f:30, emoji:"🥙" },
+  { keys:["iskender", "iskender kebap"], name:"İskender Kebap", cal:780, p:42, c:62, f:40, emoji:"🥩" },
+  { keys:["adana", "adana kebap"], name:"Adana Kebap (1 porsiyon)", cal:540, p:36, c:28, f:32, emoji:"🍢" },
+  { keys:["urfa", "urfa kebap"], name:"Urfa Kebap (1 porsiyon)", cal:510, p:35, c:27, f:29, emoji:"🍢" },
+  { keys:["sis kebap", "şiş kebap"], name:"Şiş Kebap (1 porsiyon)", cal:430, p:38, c:12, f:25, emoji:"🍢" },
+  { keys:["tavuk sis", "tavuk şiş"], name:"Tavuk Şiş (1 porsiyon)", cal:330, p:38, c:8, f:16, emoji:"🍗" },
+  { keys:["kofte", "köfte", "izgara kofte", "ızgara köfte"], name:"Izgara Köfte (1 porsiyon)", cal:360, p:28, c:8, f:24, emoji:"🥩" },
+  { keys:["kadinbudu", "kadınbudu köfte"], name:"Kadınbudu Köfte (2 adet)", cal:390, p:22, c:25, f:22, emoji:"🥩" },
+  { keys:["et sote"], name:"Et Sote (1 porsiyon)", cal:380, p:34, c:12, f:22, emoji:"🥘" },
+  { keys:["tavuk sote"], name:"Tavuk Sote (1 porsiyon)", cal:280, p:32, c:8, f:13, emoji:"🍗" },
+  { keys:["izgara tavuk", "tavuk gogsu", "tavuk göğsü", "tavuk fileto"], name:"Izgara Tavuk Göğsü (150 g)", cal:250, p:46, c:0, f:5, emoji:"🍗" },
+  { keys:["firinda tavuk", "fırında tavuk"], name:"Fırında Tavuk (1 porsiyon)", cal:320, p:36, c:8, f:16, emoji:"🍗" },
+  { keys:["tavuk kanat"], name:"Tavuk Kanat (4 adet)", cal:380, p:30, c:2, f:28, emoji:"🍗" },
+  { keys:["kuru fasulye", "kurufasulye"], name:"Kuru Fasulye (1 porsiyon)", cal:250, p:14, c:34, f:6, emoji:"🫘" },
+  { keys:["nohut", "nohut yemegi", "nohut yemeği"], name:"Nohut Yemeği (1 porsiyon)", cal:240, p:12, c:32, f:7, emoji:"🥘" },
+  { keys:["barbunya", "barbunya yemegi"], name:"Barbunya (1 porsiyon)", cal:230, p:12, c:30, f:7, emoji:"🫘" },
+  { keys:["yesil mercimek", "yeşil mercimek", "mercimek yemegi"], name:"Mercimek Yemeği (1 porsiyon)", cal:230, p:16, c:35, f:3, emoji:"🥘" },
+  { keys:["karniyarik", "karnıyarık"], name:"Karnıyarık (1 adet)", cal:320, p:16, c:14, f:22, emoji:"🍆" },
+  { keys:["imam bayildi", "imam bayıldı"], name:"İmam Bayıldı (1 adet)", cal:250, p:4, c:18, f:18, emoji:"🍆" },
+  { keys:["yaprak sarma", "sarma", "zeytinyagli sarma"], name:"Zeytinyağlı Yaprak Sarma (5 adet)", cal:190, p:3, c:28, f:7, emoji:"🍃" },
+  { keys:["etli sarma"], name:"Etli Yaprak Sarma (5 adet)", cal:260, p:10, c:25, f:13, emoji:"🍃" },
+  { keys:["biber dolmasi", "biber dolması", "dolma"], name:"Biber Dolması (2 adet)", cal:280, p:8, c:38, f:10, emoji:"🫑" },
+  { keys:["kabak dolmasi", "kabak dolması"], name:"Kabak Dolması (2 adet)", cal:240, p:8, c:30, f:9, emoji:"🥒" },
+  { keys:["turlu", "türlü"], name:"Türlü (1 porsiyon)", cal:180, p:5, c:22, f:8, emoji:"🥘" },
+  { keys:["taze fasulye"], name:"Taze Fasulye (1 porsiyon)", cal:160, p:4, c:18, f:8, emoji:"🫛" },
+  { keys:["ispanak", "ıspanak", "ispanak yemegi"], name:"Ispanak Yemeği (1 porsiyon)", cal:150, p:6, c:14, f:8, emoji:"🥬" },
+  { keys:["musakka", "patlican musakka", "patlıcan musakka"], name:"Patlıcan Musakka (1 porsiyon)", cal:300, p:15, c:18, f:18, emoji:"🍆" },
+  { keys:["bezelye", "etli bezelye"], name:"Etli Bezelye (1 porsiyon)", cal:280, p:18, c:25, f:12, emoji:"🥘" },
+  { keys:["manti", "mantı"], name:"Mantı (1 porsiyon)", cal:430, p:18, c:58, f:14, emoji:"🥟" },
+  { keys:["lahmacun"], name:"Lahmacun (1 adet)", cal:230, p:11, c:30, f:7, emoji:"🫓" },
+  { keys:["kiymali pide", "kıymalı pide"], name:"Kıymalı Pide (1 porsiyon)", cal:520, p:22, c:60, f:21, emoji:"🫓" },
+  { keys:["kasarli pide", "kaşarlı pide"], name:"Kaşarlı Pide (1 porsiyon)", cal:560, p:23, c:62, f:24, emoji:"🫓" },
+  { keys:["kusbasili pide", "kuşbaşılı pide"], name:"Kuşbaşılı Pide (1 porsiyon)", cal:590, p:27, c:60, f:26, emoji:"🫓" },
+  { keys:["karisik pide", "karışık pide"], name:"Karışık Pide (1 porsiyon)", cal:620, p:25, c:62, f:30, emoji:"🫓" },
+  { keys:["etli ekmek"], name:"Etli Ekmek (1 adet)", cal:480, p:22, c:58, f:17, emoji:"🫓" },
+  { keys:["gozleme", "gözleme"], name:"Gözleme (1 adet)", cal:360, p:12, c:42, f:15, emoji:"🫓" },
+  { keys:["cigkofte", "çiğköfte", "çiğ köfte"], name:"Çiğ Köfte Dürüm", cal:320, p:8, c:58, f:6, emoji:"🌯" },
+  { keys:["somon", "izgara somon"], name:"Izgara Somon (150 g)", cal:310, p:33, c:0, f:19, emoji:"🐟" },
+  { keys:["levrek", "izgara levrek"], name:"Izgara Levrek (1 porsiyon)", cal:220, p:38, c:0, f:7, emoji:"🐟" },
+  { keys:["cipura", "çipura"], name:"Izgara Çipura (1 porsiyon)", cal:260, p:38, c:0, f:10, emoji:"🐟" },
+  { keys:["ton baligi", "ton balığı"], name:"Ton Balığı (100 g)", cal:130, p:28, c:0, f:1, emoji:"🐟" },
+  { keys:["hamsi", "hamsi tava"], name:"Hamsi Tava (1 porsiyon)", cal:390, p:28, c:18, f:23, emoji:"🐟" },
+  { keys:["balik ekmek", "balık ekmek"], name:"Balık Ekmek", cal:450, p:26, c:48, f:16, emoji:"🥪" },
+  { keys:["karides"], name:"Karides (150 g)", cal:150, p:30, c:2, f:2, emoji:"🦐" },
+  { keys:["pilav", "pirinc pilavi", "pirinç pilavı"], name:"Pirinç Pilavı (1 porsiyon)", cal:260, p:4, c:46, f:6, emoji:"🍚" },
+  { keys:["bulgur", "bulgur pilavi", "bulgur pilavı"], name:"Bulgur Pilavı (1 porsiyon)", cal:210, p:6, c:38, f:4, emoji:"🍚" },
+  { keys:["sehriyeli pilav", "şehriyeli pilav"], name:"Şehriyeli Pilav (1 porsiyon)", cal:280, p:5, c:48, f:7, emoji:"🍚" },
+  { keys:["makarna", "spagetti"], name:"Makarna (1 porsiyon)", cal:310, p:10, c:56, f:5, emoji:"🍝" },
+  { keys:["domates soslu makarna"], name:"Domates Soslu Makarna", cal:340, p:11, c:60, f:7, emoji:"🍝" },
+  { keys:["kiymali makarna", "kıymalı makarna"], name:"Kıymalı Makarna", cal:430, p:20, c:55, f:14, emoji:"🍝" },
+  { keys:["firin makarna", "fırın makarna"], name:"Fırın Makarna", cal:390, p:16, c:45, f:16, emoji:"🍝" },
+  { keys:["mantarli makarna", "mantarlı makarna"], name:"Mantarlı Makarna", cal:360, p:12, c:55, f:10, emoji:"🍝" },
+  { keys:["patates puresi", "patates püresi"], name:"Patates Püresi (1 porsiyon)", cal:180, p:4, c:28, f:6, emoji:"🥔" },
+  { keys:["patates", "patates kizartmasi", "patates kızartması"], name:"Patates Kızartması (100 g)", cal:310, p:4, c:40, f:15, emoji:"🍟" },
+  { keys:["firinda patates", "fırında patates"], name:"Fırında Patates (1 porsiyon)", cal:190, p:4, c:34, f:5, emoji:"🥔" },
+  { keys:["burger", "hamburger"], name:"Hamburger (1 adet)", cal:520, p:26, c:42, f:26, emoji:"🍔" },
+  { keys:["cheeseburger", "peynirli hamburger"], name:"Cheeseburger (1 adet)", cal:590, p:30, c:42, f:32, emoji:"🍔" },
+  { keys:["tavuk burger"], name:"Tavuk Burger (1 adet)", cal:480, p:25, c:48, f:20, emoji:"🍔" },
+  { keys:["pizza"], name:"Pizza (2 dilim)", cal:480, p:20, c:56, f:19, emoji:"🍕" },
+  { keys:["margherita pizza"], name:"Margherita Pizza (2 dilim)", cal:420, p:18, c:58, f:13, emoji:"🍕" },
+  { keys:["sucuklu pizza"], name:"Sucuklu Pizza (2 dilim)", cal:540, p:23, c:54, f:25, emoji:"🍕" },
+  { keys:["hot dog", "hotdog"], name:"Hot Dog (1 adet)", cal:330, p:12, c:30, f:18, emoji:"🌭" },
+  { keys:["kumpir"], name:"Kumpir (1 porsiyon)", cal:520, p:12, c:72, f:20, emoji:"🥔" },
+  { keys:["nugget", "nuggets", "tavuk nugget"], name:"Tavuk Nuggets (6 adet)", cal:280, p:15, c:20, f:15, emoji:"🍗" },
+  { keys:["sezar", "sezar salata"], name:"Sezar Salata", cal:260, p:18, c:12, f:16, emoji:"🥗" },
+  { keys:["salata", "coban salata", "çoban salata"], name:"Çoban Salata", cal:95, p:2, c:10, f:5, emoji:"🥗" },
+  { keys:["mevsim salata"], name:"Mevsim Salata", cal:110, p:3, c:14, f:5, emoji:"🥗" },
+  { keys:["ton balikli salata", "ton balıklı salata"], name:"Ton Balıklı Salata", cal:250, p:25, c:12, f:12, emoji:"🥗" },
+  { keys:["akdeniz salata"], name:"Akdeniz Salata", cal:180, p:6, c:12, f:13, emoji:"🥗" },
+  { keys:["cacik", "cacık"], name:"Cacık (1 kase)", cal:90, p:5, c:7, f:4, emoji:"🥒" },
+  { keys:["haydari"], name:"Haydari (1 porsiyon)", cal:160, p:5, c:6, f:13, emoji:"🥣" },
+  { keys:["humus"], name:"Humus (1 porsiyon)", cal:170, p:6, c:14, f:10, emoji:"🥣" },
+  { keys:["yogurt", "yoğurt"], name:"Yoğurt (1 kase)", cal:110, p:6, c:8, f:6, emoji:"🫙" },
+  { keys:["suzme yogurt", "süzme yoğurt"], name:"Süzme Yoğurt (100 g)", cal:120, p:8, c:4, f:8, emoji:"🫙" },
+  { keys:["ayran"], name:"Ayran (1 bardak)", cal:75, p:4, c:6, f:4, emoji:"🥛" },
+  { keys:["kefir"], name:"Kefir (1 bardak)", cal:120, p:7, c:10, f:5, emoji:"🥛" },
+  { keys:["sut", "süt"], name:"Süt (1 bardak)", cal:125, p:7, c:10, f:7, emoji:"🥛" },
+  { keys:["muz"], name:"Muz (1 orta boy)", cal:105, p:1, c:27, f:0, emoji:"🍌" },
+  { keys:["elma"], name:"Elma (1 orta boy)", cal:95, p:0, c:25, f:0, emoji:"🍎" },
+  { keys:["armut"], name:"Armut (1 orta boy)", cal:100, p:1, c:27, f:0, emoji:"🍐" },
+  { keys:["portakal"], name:"Portakal (1 adet)", cal:65, p:1, c:16, f:0, emoji:"🍊" },
+  { keys:["mandalina"], name:"Mandalina (1 adet)", cal:45, p:1, c:12, f:0, emoji:"🍊" },
+  { keys:["cilek", "çilek"], name:"Çilek (100 g)", cal:32, p:1, c:8, f:0, emoji:"🍓" },
+  { keys:["uzum", "üzüm"], name:"Üzüm (100 g)", cal:69, p:1, c:18, f:0, emoji:"🍇" },
+  { keys:["karpuz"], name:"Karpuz (1 dilim)", cal:85, p:2, c:21, f:0, emoji:"🍉" },
+  { keys:["kavun"], name:"Kavun (1 dilim)", cal:65, p:1, c:16, f:0, emoji:"🍈" },
+  { keys:["kivi"], name:"Kivi (1 adet)", cal:45, p:1, c:11, f:0, emoji:"🥝" },
+  { keys:["avokado"], name:"Avokado (yarım)", cal:160, p:2, c:9, f:15, emoji:"🥑" },
+  { keys:["badem"], name:"Badem (30 g)", cal:175, p:6, c:6, f:15, emoji:"🥜" },
+  { keys:["ceviz"], name:"Ceviz (30 g)", cal:196, p:5, c:4, f:20, emoji:"🥜" },
+  { keys:["findik", "fındık"], name:"Fındık (30 g)", cal:188, p:4, c:5, f:18, emoji:"🥜" },
+  { keys:["antep fistigi", "antep fıstığı"], name:"Antep Fıstığı (30 g)", cal:170, p:6, c:8, f:14, emoji:"🥜" },
+  { keys:["kaju"], name:"Kaju (30 g)", cal:166, p:5, c:9, f:13, emoji:"🥜" },
+  { keys:["kuruyemis", "kuruyemiş", "karisik kuruyemis"], name:"Karışık Kuruyemiş (30 g)", cal:180, p:5, c:7, f:16, emoji:"🥜" },
+  { keys:["baklava"], name:"Baklava (2 dilim)", cal:330, p:5, c:42, f:16, emoji:"🍯" },
+  { keys:["sutlac", "sütlaç"], name:"Sütlaç (1 kase)", cal:260, p:6, c:46, f:6, emoji:"🍮" },
+  { keys:["kazandibi"], name:"Kazandibi (1 porsiyon)", cal:240, p:6, c:38, f:7, emoji:"🍮" },
+  { keys:["tavuk gogsu tatlisi", "tavuk göğsü tatlısı"], name:"Tavuk Göğsü Tatlısı (1 porsiyon)", cal:230, p:7, c:35, f:7, emoji:"🍮" },
+  { keys:["revani"], name:"Revani (1 dilim)", cal:280, p:5, c:45, f:9, emoji:"🍰" },
+  { keys:["sekerpare", "şekerpare"], name:"Şekerpare (2 adet)", cal:300, p:4, c:48, f:10, emoji:"🍪" },
+  { keys:["kunefe", "künefe"], name:"Künefe (1 porsiyon)", cal:480, p:14, c:52, f:24, emoji:"🧀" },
+  { keys:["profiterol"], name:"Profiterol (1 porsiyon)", cal:360, p:6, c:42, f:19, emoji:"🍫" },
+  { keys:["ekler"], name:"Ekler (2 adet)", cal:280, p:5, c:30, f:16, emoji:"🧁" },
+  { keys:["dondurma"], name:"Dondurma (2 top)", cal:180, p:4, c:28, f:6, emoji:"🍨" },
+  { keys:["kahve", "americano", "filtre kahve", "turk kahvesi", "türk kahvesi"], name:"Sade Kahve", cal:5, p:0, c:1, f:0, emoji:"☕" },
+  { keys:["turk kahvesi", "türk kahvesi"], name:"Türk Kahvesi (şekersiz)", cal:5, p:0, c:1, f:0, emoji:"☕" },
+  { keys:["latte"], name:"Latte (1 bardak)", cal:120, p:6, c:10, f:6, emoji:"☕" },
+  { keys:["cappuccino"], name:"Cappuccino (1 bardak)", cal:90, p:5, c:8, f:4, emoji:"☕" },
+  { keys:["cay", "çay"], name:"Şekersiz Çay", cal:2, p:0, c:0, f:0, emoji:"🍵" },
+  { keys:["sekerli cay", "şekerli çay"], name:"Şekerli Çay (1 şeker)", cal:18, p:0, c:4, f:0, emoji:"🍵" },
+  { keys:["kola"], name:"Kola (330 ml)", cal:139, p:0, c:35, f:0, emoji:"🥤" },
+  { keys:["gazoz"], name:"Gazoz (1 kutu)", cal:140, p:0, c:35, f:0, emoji:"🥤" },
+  { keys:["meyve suyu"], name:"Meyve Suyu (1 bardak)", cal:110, p:1, c:26, f:0, emoji:"🧃" },
+  { keys:["limonata"], name:"Limonata (1 bardak)", cal:100, p:0, c:25, f:0, emoji:"🍋" },
+  { keys:["maden suyu", "soda"], name:"Maden Suyu", cal:0, p:0, c:0, f:0, emoji:"💧" },
+  { keys:["protein shake", "protein tozu"], name:"Protein Shake (1 ölçek)", cal:120, p:24, c:3, f:2, emoji:"🥤" },
+  { keys:["granola"], name:"Granola (50 g)", cal:220, p:5, c:32, f:8, emoji:"🥣" },
+  { keys:["pirinc patlagi", "pirinç patlağı"], name:"Pirinç Patlağı (2 adet)", cal:70, p:1, c:15, f:0, emoji:"🍘" },
+  { keys:["bitter cikolata", "bitter çikolata"], name:"Bitter Çikolata (20 g)", cal:110, p:2, c:9, f:8, emoji:"🍫" },
+  { keys:["sutlu cikolata", "sütlü çikolata"], name:"Sütlü Çikolata (25 g)", cal:135, p:2, c:15, f:8, emoji:"🍫" },
+  { keys:["kraker"], name:"Kraker (1 paket küçük)", cal:130, p:3, c:20, f:4, emoji:"🥨" },
+  { keys:["misir", "mısır"], name:"Mısır (1 orta koçan)", cal:100, p:3, c:22, f:1, emoji:"🌽" },
+  { keys:["patlamis misir", "patlamış mısır"], name:"Patlamış Mısır (1 kase)", cal:90, p:3, c:15, f:3, emoji:"🍿" },
+  { keys:["mercimek koftesi", "mercimek köftesi"], name:"Mercimek Köftesi (4 adet)", cal:210, p:7, c:35, f:5, emoji:"🧆" },
+  { keys:["icli kofte", "içli köfte"], name:"İçli Köfte (1 adet)", cal:190, p:7, c:22, f:8, emoji:"🧆" },
+  { keys:["kisir", "kısır"], name:"Kısır (1 porsiyon)", cal:230, p:6, c:38, f:7, emoji:"🥗" },
+  { keys:["cig borek", "çiğ börek"], name:"Çiğ Börek (1 adet)", cal:330, p:12, c:35, f:16, emoji:"🥟" },
+  { keys:["mantarli tavuk", "mantarlı tavuk"], name:"Mantarlı Tavuk (1 porsiyon)", cal:330, p:35, c:8, f:17, emoji:"🍗" },
+  { keys:["etli pilav"], name:"Etli Pilav (1 porsiyon)", cal:430, p:20, c:52, f:15, emoji:"🍚" },
+  { keys:["tavuklu pilav"], name:"Tavuklu Pilav (1 porsiyon)", cal:420, p:24, c:55, f:11, emoji:"🍚" },
+  { keys:["karnabahar"], name:"Karnabahar (1 porsiyon)", cal:120, p:5, c:14, f:5, emoji:"🥦" },
+  { keys:["brokoli"], name:"Brokoli (100 g)", cal:35, p:3, c:7, f:0, emoji:"🥦" },
+  { keys:["havuc", "havuç"], name:"Havuç (1 orta boy)", cal:25, p:1, c:6, f:0, emoji:"🥕" },
+  { keys:["salatalik", "salatalık"], name:"Salatalık (1 adet)", cal:15, p:1, c:3, f:0, emoji:"🥒" },
+  { keys:["domates"], name:"Domates (1 adet)", cal:22, p:1, c:5, f:0, emoji:"🍅" },
+  { keys:["patlican", "patlıcan"], name:"Patlıcan (ızgara, 1 porsiyon)", cal:90, p:2, c:12, f:4, emoji:"🍆" },
+  { keys:["tursu", "turşu"], name:"Turşu (4 adet)", cal:20, p:1, c:4, f:0, emoji:"🥒" },
+  { keys:["zeytinyagi", "zeytinyağı"], name:"Zeytinyağı (1 yemek kaşığı)", cal:120, p:0, c:0, f:14, emoji:"🫒" },
+  { keys:["tereyagi", "tereyağı"], name:"Tereyağı (10 g)", cal:72, p:0, c:0, f:8, emoji:"🧈" },
+  { keys:["mayonez"], name:"Mayonez (1 yemek kaşığı)", cal:95, p:0, c:0, f:10, emoji:"🥫" },
+  { keys:["ketcap", "ketçap"], name:"Ketçap (1 yemek kaşığı)", cal:20, p:0, c:5, f:0, emoji:"🥫" },
 ];
 
 const SPORTS = [
@@ -904,7 +1034,16 @@ let calMonth = new Date().getMonth();
 let selectedCalDate = TODAY;
 let celebrated = { cal:false, water:false, sport:false };
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    return true;
+  } catch (err) {
+    console.error('Ritm kayıt hatası:', err);
+    toast('Kayıt yapılamadı. Fotoğrafı daha küçük seçip tekrar dene.');
+    return false;
+  }
+}
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
@@ -986,16 +1125,54 @@ function switchTab(tab) {
 /* === ONBOARDING (Yerel Hesap Kurulumu) === */
 let obStep = 1;
 let obTemp = { name:'', avatar:'', gender:'' };
-function handleObAvatar(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = (ev) => {
-    obTemp.avatar = ev.target.result;
+function compressAvatarFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+      reject(new Error('Geçerli bir görsel seçilmedi.'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Fotoğraf okunamadı.'));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error('Fotoğraf açılamadı.'));
+      image.onload = () => {
+        const maxSide = 512;
+        const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.width * ratio));
+        canvas.height = Math.max(1, Math.round(image.height * ratio));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Fotoğraf işlenemedi.')); return; }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        try {
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        } catch (err) { reject(err); }
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function handleObAvatar(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    obTemp.avatar = await compressAvatarFile(file);
     const img = document.getElementById('obAvatarPreview');
-    img.src = obTemp.avatar; img.style.display = 'block';
+    img.onload = () => { img.style.display = 'block'; };
+    img.src = obTemp.avatar;
+    img.style.display = 'block';
     document.getElementById('obAvatarPlaceholder').style.display = 'none';
-  };
-  r.readAsDataURL(file);
+    toast('Profil fotoğrafı eklendi');
+  } catch (err) {
+    console.error(err);
+    toast('Fotoğraf yüklenemedi. Başka bir görsel dene.');
+  } finally {
+    e.target.value = '';
+  }
 }
 function selectObGender(g, el) {
   obTemp.gender = g; RitmSFX.click();
@@ -1065,10 +1242,20 @@ function estimateFood() {
   const mult = parseFloat(document.getElementById('foodPortion').value || 1);
   const hint = document.getElementById('estimateHint');
   if (q.length < 3) { clearFoodFields(); hint.className = 'estimate-hint'; return; }
-  const match = FOOD_DB.find(item => item.keys.some(k => {
-    const nk = norm(k);
-    return q === nk || (q.length >= 4 && nk.includes(q)) || q.includes(nk);
-  }));
+  const ranked = FOOD_DB.map(item => {
+    const aliases = [item.name, ...item.keys].map(norm);
+    let score = 0;
+    aliases.forEach(alias => {
+      if (!alias) return;
+      if (q === alias) score = Math.max(score, 10000 + alias.length);
+      else if (alias.startsWith(q) && q.length >= 4) score = Math.max(score, 5000 + alias.length);
+      else if (q.startsWith(alias) && alias.length >= 4) score = Math.max(score, 4000 + alias.length);
+      else if (alias.includes(q) && q.length >= 4) score = Math.max(score, 2000 + alias.length);
+      else if (q.includes(alias) && alias.length >= 4) score = Math.max(score, 3000 + alias.length);
+    });
+    return { item, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  const match = ranked.length ? ranked[0].item : null;
   if (match) {
     document.getElementById('foodCal').value = Math.round(match.cal * mult);
     document.getElementById('foodP').value = Math.round(match.p * mult);
@@ -1275,14 +1462,26 @@ function renderCalendar() {
 }
 
 /* Profile & Goals */
-function handleSettingsAvatar(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = (ev) => {
-    state.profile.avatar = ev.target.result;
-    save(); loadSettings(); updateHeaderBrand(); toast('Profil fotoğrafı güncellendi');
-  };
-  r.readAsDataURL(file);
+async function handleSettingsAvatar(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const compressed = await compressAvatarFile(file);
+    const previous = state.profile.avatar;
+    state.profile.avatar = compressed;
+    if (save()) {
+      loadSettings();
+      updateHeaderBrand();
+      toast('Profil fotoğrafı güncellendi');
+    } else {
+      state.profile.avatar = previous;
+    }
+  } catch (err) {
+    console.error(err);
+    toast('Fotoğraf yüklenemedi. Başka bir görsel dene.');
+  } finally {
+    e.target.value = '';
+  }
 }
 function loadSettings() {
   document.getElementById('uName').value = state.profile.name || '';
@@ -1365,23 +1564,13 @@ applyPrefs(); updateHeaderBrand(); loadSettings(); renderDiet(); renderSportGrid
   const splash = document.getElementById('firstSplash');
   const ob = document.getElementById('onboardingOverlay');
   const tEl = document.getElementById('splashTimer');
-  if (!state.onboarded) {
-    let sec = 10;
-    tEl.textContent = sec + ' saniye...';
-    const iv = setInterval(() => {
-      sec--;
-      if (sec <= 0) {
-        clearInterval(iv);
-        splash.style.display = 'none';
-        ob.style.display = 'flex';
-      } else {
-        tEl.textContent = sec + ' saniye...';
-      }
-    }, 1000);
-  } else {
-    tEl.textContent = state.profile.name ? `Tekrar hoş geldin, ${state.profile.name}` : 'Açılıyor...';
-    setTimeout(() => { splash.style.display = 'none'; }, 2500);
-  }
+  tEl.textContent = 'Yükleniyor...';
+  setTimeout(() => {
+    splash.style.display = 'none';
+    if (!state.onboarded) {
+      ob.style.display = 'flex';
+    }
+  }, 5000);
 })();
 </script>
 </body>
