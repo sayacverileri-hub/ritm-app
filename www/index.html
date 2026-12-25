@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark" data-accent="emerald" data-card="rounded">
+<html lang="tr" data-theme="dark" data-accent="ocean" data-card="rounded">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -12,9 +12,9 @@
     --card-border: rgba(255,255,255,0.08);
     --text: #f3f6fb;
     --muted: #8b9bb0;
-    --accent: #10b981;
-    --accent-2: #34d399;
-    --accent-soft: rgba(16,185,129,0.14);
+    --accent: #0ea5e9;
+    --accent-2: #38bdf8;
+    --accent-soft: rgba(14,165,233,0.14);
     --danger: #f43f5e;
     --warn: #f59e0b;
     --blue: #3b82f6;
@@ -81,54 +81,28 @@
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--card-border);
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; }
   .brand-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid;
-    place-items: center;
-    box-shadow: 0 6px 18px var(--accent-soft);
-    flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 13px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    display: grid; place-items: center; overflow: hidden;
+    box-shadow: 0 6px 18px var(--accent-soft); flex-shrink: 0;
   }
+  .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
   .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
   .brand p { font-size: 11px; color: var(--muted); font-weight: 500; }
 
   .energy-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent-2);
-    font-size: 13px;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-2); font-size: 13px; font-weight: 700;
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), opacity 0.2s ease;
   }
   .energy-pill.hidden { display: none; }
   .energy-pill.bump { animation: energyBump 0.6s cubic-bezier(.34,1.56,.64,1); }
-  .flame-badge {
-    display: inline-block;
-    opacity: 0;
-    transform: scale(0.3) translateY(6px);
-    font-size: 15px;
-  }
-  .flame-badge.active {
-    opacity: 1;
-    animation: flamePop 1.4s ease forwards;
-  }
-  @keyframes energyBump {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.14); }
-    100% { transform: scale(1); }
-  }
+  .flame-badge { display: inline-block; opacity: 0; transform: scale(0.3) translateY(6px); font-size: 15px; }
+  .flame-badge.active { opacity: 1; animation: flamePop 1.4s ease forwards; }
+  @keyframes energyBump { 0% { transform: scale(1); } 40% { transform: scale(1.14); } 100% { transform: scale(1); } }
   @keyframes flamePop {
     0% { transform: scale(0.4) translateY(4px); opacity: 0; }
     20% { transform: scale(1.45) translateY(-3px) rotate(-8deg); opacity: 1; }
@@ -137,63 +111,22 @@
   }
 
   /* Pages */
-  .page {
-    display: none;
-    padding: 16px 16px 24px;
-    animation: pageIn 0.32s cubic-bezier(.22,1,.36,1);
-  }
+  .page { display: none; padding: 16px 16px 24px; animation: pageIn 0.32s cubic-bezier(.22,1,.36,1); }
   .page.active { display: block; }
-  @keyframes pageIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.988); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(12px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-  }
-  .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .section-label {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: var(--accent-2);
-    margin: 14px 2px 8px;
-  }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent-2); margin: 14px 2px 8px; }
 
   /* Buttons & Inputs */
   .btn {
-    border: none;
-    border-radius: 14px;
-    padding: 11px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    white-space: nowrap;
+    border: none; border-radius: 14px; padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
     transition: transform 0.14s ease, opacity 0.2s ease;
   }
   .btn:active { transform: scale(0.96); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    box-shadow: 0 6px 18px var(--accent-soft);
-  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 18px var(--accent-soft); }
   .btn-ghost { background: var(--accent-soft); color: var(--accent-2); }
   .btn-muted { background: rgba(148,163,184,0.16); color: var(--text); }
   .btn-danger { background: rgba(244,63,94,0.14); color: var(--danger); }
@@ -201,25 +134,12 @@
   .btn-block { width: 100%; }
 
   input, select, textarea {
-    width: 100%;
-    padding: 11px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--card-border);
-    background: var(--bg-elev);
-    color: var(--text);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
+    width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--card-border);
+    background: var(--bg-elev); color: var(--text); font-size: 14px; font-family: inherit; outline: none;
     transition: border-color 0.2s ease;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-  label {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
+  label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .field { margin-bottom: 10px; }
@@ -228,10 +148,7 @@
   .hero-diet { display: flex; align-items: center; gap: 18px; }
   .ring-wrap { position: relative; width: 124px; height: 124px; flex-shrink: 0; }
   .ring-wrap svg { transform: rotate(-90deg); width: 124px; height: 124px; }
-  .ring-center {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .ring-center .val { font-size: 23px; font-weight: 800; line-height: 1.05; }
   .ring-center .lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; }
   .macros { flex: 1; display: grid; gap: 9px; }
@@ -241,9 +158,7 @@
   .bar-fill { height: 100%; border-radius: 99px; transition: width 0.55s cubic-bezier(.22,1,.36,1); }
 
   /* Water Pitcher Card */
-  .water-card {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden;
-  }
+  .water-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; }
   .water-btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: nowrap; }
   .water-visual { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
   .glass-vessel {
@@ -251,104 +166,42 @@
     border: 3px solid rgba(56,189,248,0.6); border-top: none; border-radius: 0 0 20px 20px;
     overflow: hidden; background: rgba(14,165,233,0.06);
   }
-  .water-level {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(180deg, #38bdf8, #0284c7);
-    transition: height 0.65s cubic-bezier(.22,1,.36,1);
-  }
-  .water-wave {
-    position: absolute; top: -6px; left: -20%; width: 140%; height: 12px;
-    background: rgba(186,230,253,0.68); border-radius: 45%;
-    animation: waveMove 2.4s linear infinite;
-  }
-  @keyframes waveMove {
-    0% { transform: translateX(-8%); }
-    50% { transform: translateX(8%); }
-    100% { transform: translateX(-8%); }
-  }
-  .pitcher-svg {
-    position: absolute; top: 0; right: 2px; width: 46px; height: 46px;
-    transform-origin: 60% 80%;
-    pointer-events: none;
-  }
+  .water-level { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #38bdf8, #0284c7); transition: height 0.65s cubic-bezier(.22,1,.36,1); }
+  .water-wave { position: absolute; top: -6px; left: -20%; width: 140%; height: 12px; background: rgba(186,230,253,0.68); border-radius: 45%; animation: waveMove 2.4s linear infinite; }
+  @keyframes waveMove { 0% { transform: translateX(-8%); } 50% { transform: translateX(8%); } 100% { transform: translateX(-8%); } }
+  .pitcher-svg { position: absolute; top: 0; right: 2px; width: 46px; height: 46px; transform-origin: 60% 80%; pointer-events: none; }
   .pitcher-svg.pouring { animation: tiltPour 0.9s ease-in-out; }
-  .pour-stream {
-    position: absolute; top: 30px; left: 50px; width: 6px; height: 0;
-    border-radius: 99px; background: linear-gradient(180deg, #e0f2fe, #38bdf8);
-    opacity: 0; pointer-events: none; z-index: 2;
-  }
+  .pour-stream { position: absolute; top: 30px; left: 50px; width: 6px; height: 0; border-radius: 99px; background: linear-gradient(180deg, #e0f2fe, #38bdf8); opacity: 0; pointer-events: none; z-index: 2; }
   .pour-stream.pouring { animation: streamFlow 0.9s ease-in-out; }
-  @keyframes tiltPour {
-    0% { transform: rotate(0deg) translate(0,0); }
-    22% { transform: rotate(-48deg) translate(-16px,-6px); }
-    72% { transform: rotate(-48deg) translate(-16px,-6px); }
-    100% { transform: rotate(0deg) translate(0,0); }
-  }
-  @keyframes streamFlow {
-    0% { height: 0; opacity: 0; }
-    20% { height: 68px; opacity: 1; }
-    72% { height: 68px; opacity: 1; }
-    100% { height: 0; opacity: 0; transform: translateY(42px); }
-  }
+  @keyframes tiltPour { 0% { transform: rotate(0deg) translate(0,0); } 22% { transform: rotate(-48deg) translate(-16px,-6px); } 72% { transform: rotate(-48deg) translate(-16px,-6px); } 100% { transform: rotate(0deg) translate(0,0); } }
+  @keyframes streamFlow { 0% { height: 0; opacity: 0; } 20% { height: 68px; opacity: 1; } 72% { height: 68px; opacity: 1; } 100% { height: 0; opacity: 0; transform: translateY(42px); } }
 
   /* Food list & Estimate */
-  .estimate-hint {
-    font-size: 12px; padding: 8px 11px; border-radius: 10px; margin-bottom: 10px;
-    display: none; align-items: center; gap: 8px; font-weight: 600;
-  }
+  .estimate-hint { font-size: 12px; padding: 8px 11px; border-radius: 10px; margin-bottom: 10px; display: none; align-items: center; gap: 8px; font-weight: 600; }
   .estimate-hint.found { display: flex; background: var(--accent-soft); color: var(--accent-2); }
   .estimate-hint.miss { display: flex; background: rgba(245,158,11,0.14); color: var(--warn); }
-  .food-item {
-    display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-    border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--card-border);
-    margin-bottom: 8px; animation: slideUp 0.28s ease;
-  }
-  .food-avatar {
-    width: 44px; height: 44px; border-radius: 14px;
-    display: grid; place-items: center; font-size: 22px; background: var(--accent-soft); flex-shrink: 0;
-  }
+  .food-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--card-border); margin-bottom: 8px; animation: slideUp 0.28s ease; }
+  .food-avatar { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: var(--accent-soft); flex-shrink: 0; }
   @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .food-meta { flex: 1; min-width: 0; }
   .food-meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .food-meta p { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .food-cal { font-size: 14px; font-weight: 800; color: var(--accent-2); white-space: nowrap; }
 
-  /* Pro Sport Section */
-  .sport-hero {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.1);
-  }
+  /* Sport */
+  .sport-hero { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
   .sport-hero-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
   .sport-hero-big { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
   .sport-hero-sub { font-size: 12px; color: rgba(255,255,255,0.68); font-weight: 600; }
   .sport-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-  .sport-tile {
-    position: relative; padding: 15px 14px; border-radius: 18px; color: #fff; cursor: pointer;
-    overflow: hidden; border: 2px solid transparent;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
-    transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .sport-tile::after {
-    content: ""; position: absolute; right: -16px; top: -16px; width: 64px; height: 64px;
-    border-radius: 50%; background: rgba(255,255,255,0.14);
-  }
+  .sport-tile { position: relative; padding: 15px 14px; border-radius: 18px; color: #fff; cursor: pointer; overflow: hidden; border: 2px solid transparent; box-shadow: 0 8px 20px rgba(0,0,0,0.18); transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease; }
+  .sport-tile::after { content: ""; position: absolute; right: -16px; top: -16px; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.14); }
   .sport-tile:active { transform: scale(0.96); }
-  .sport-tile.selected {
-    border-color: #fff;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.34);
-    transform: translateY(-2px);
-  }
+  .sport-tile.selected { border-color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,0.34); transform: translateY(-2px); }
   .sport-tile .emoji { font-size: 28px; display: block; margin-bottom: 8px; }
   .sport-tile .name { font-size: 14px; font-weight: 800; }
-  .sport-tile .met {
-    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 99px;
-    background: rgba(0,0,0,0.22); font-size: 10px; font-weight: 700;
-  }
-  .range-box {
-    background: var(--bg-elev); border: 1px solid var(--card-border);
-    border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
-  }
+  .sport-tile .met { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 99px; background: rgba(0,0,0,0.22); font-size: 10px; font-weight: 700; }
+  .range-box { background: var(--bg-elev); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
   input[type="range"] { padding: 0; border: none; background: transparent; accent-color: var(--accent); margin-top: 8px; }
 
   /* Calendar 3D Page Flip */
@@ -356,38 +209,19 @@
   .cal-sheet { transform-origin: top center; }
   .cal-sheet.flip-next { animation: pageFlipNext 0.42s cubic-bezier(.22,1,.36,1); }
   .cal-sheet.flip-prev { animation: pageFlipPrev 0.42s cubic-bezier(.22,1,.36,1); }
-  @keyframes pageFlipNext {
-    0% { transform: rotateX(0deg) scale(1); opacity: 1; }
-    45% { transform: rotateX(-24deg) scale(0.96); opacity: 0.35; }
-    100% { transform: rotateX(0deg) scale(1); opacity: 1; }
-  }
-  @keyframes pageFlipPrev {
-    0% { transform: rotateX(0deg) scale(1); opacity: 1; }
-    45% { transform: rotateX(24deg) scale(0.96); opacity: 0.35; }
-    100% { transform: rotateX(0deg) scale(1); opacity: 1; }
-  }
+  @keyframes pageFlipNext { 0% { transform: rotateX(0deg) scale(1); opacity: 1; } 45% { transform: rotateX(-24deg) scale(0.96); opacity: 0.35; } 100% { transform: rotateX(0deg) scale(1); opacity: 1; } }
+  @keyframes pageFlipPrev { 0% { transform: rotateX(0deg) scale(1); opacity: 1; } 45% { transform: rotateX(24deg) scale(0.96); opacity: 0.35; } 100% { transform: rotateX(0deg) scale(1); opacity: 1; } }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
   .cal-dow { font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
-  .cal-day {
-    min-height: 46px; border-radius: 12px; display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-start; padding: 5px 2px;
-    font-size: 12px; font-weight: 700; cursor: pointer;
-    background: var(--bg-elev); border: 1px solid transparent; transition: all 0.18s ease;
-  }
+  .cal-day { min-height: 46px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 5px 2px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--bg-elev); border: 1px solid transparent; transition: all 0.18s ease; }
   .cal-day.empty { background: transparent; cursor: default; }
   .cal-day.today { border-color: var(--accent); color: var(--accent-2); }
   .cal-day.selected { background: var(--accent); color: #fff; }
   .cal-emojis { display: flex; gap: 1px; font-size: 10px; margin-top: 2px; flex-wrap: wrap; justify-content: center; }
 
   /* Plans */
-  .plan-item {
-    display: flex; align-items: flex-start; gap: 11px; padding: 12px;
-    border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--card-border); margin-bottom: 8px;
-  }
-  .plan-emoji {
-    width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft);
-    display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
-  }
+  .plan-item { display: flex; align-items: flex-start; gap: 11px; padding: 12px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--card-border); margin-bottom: 8px; }
+  .plan-emoji { width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
   .plan-item.done { opacity: 0.55; }
   .plan-item.done h4 { text-decoration: line-through; }
 
@@ -398,233 +232,131 @@
 
   /* Bottom Nav */
   nav.bottom-nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 8px 6px max(12px, env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
-    backdrop-filter: blur(18px); border-top: 1px solid var(--card-border); z-index: 40;
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+    display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px max(12px, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg-elev) 92%, transparent); backdrop-filter: blur(18px); border-top: 1px solid var(--card-border); z-index: 40;
   }
-  .nav-btn {
-    border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer;
-  }
+  .nav-btn { border: none; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer; }
   .nav-btn .ico { font-size: 20px; line-height: 1; transition: transform 0.2s cubic-bezier(.34,1.56,.64,1); }
   .nav-btn.active { color: var(--accent-2); }
   .nav-btn.active .ico { transform: translateY(-2px) scale(1.12); }
 
   /* Floating Timer */
   .fab-timer {
-    position: fixed; right: max(18px, calc(50% - 222px)); bottom: 84px;
-    height: 52px; min-width: 52px; padding: 0 15px; border-radius: 999px; border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    position: fixed; right: max(18px, calc(50% - 222px)); bottom: 84px; height: 52px; min-width: 52px; padding: 0 15px;
+    border-radius: 999px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
     font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px;
     box-shadow: 0 12px 28px rgba(0,0,0,0.38); cursor: pointer; z-index: 45;
   }
 
   /* Modal & Toast & Confetti */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(6px);
-    display: none; align-items: flex-end; justify-content: center; z-index: 60;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
   .modal-backdrop.open { display: flex; }
-  .modal-sheet {
-    width: 100%; max-width: 480px; background: var(--bg-elev);
-    border-radius: 26px 26px 0 0; padding: 20px 18px 28px; border-top: 1px solid var(--card-border);
-  }
+  .modal-sheet { width: 100%; max-width: 480px; background: var(--bg-elev); border-radius: 26px 26px 0 0; padding: 20px 18px 28px; border-top: 1px solid var(--card-border); }
   .timer-display { font-size: 46px; font-weight: 800; text-align: center; letter-spacing: 1px; margin: 14px 0; font-variant-numeric: tabular-nums; }
-  .toast {
-    position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-16px);
-    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px;
-    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.28s ease; z-index: 90; white-space: nowrap;
-  }
+  .toast { position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-16px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.28s ease; z-index: 90; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
   details summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   .legal-box { margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--muted); background: var(--bg-elev); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); }
 </style>
 </head>
-  <script>
-  // === SES MOTORU (Web Audio API - Sıfır Dosya) ===
-  const RitmSFX = {
-    ctx: null,
-    enabled: localStorage.getItem('ritm_sfx') !== 'off',
-    init() {
-      if (!this.ctx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) this.ctx = new AudioCtx();
-      }
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-    },
-    click() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(520, this.ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(260, this.ctx.currentTime + 0.05);
-      g.gain.setValueAtTime(0.08, this.ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.06);
-      o.connect(g); g.connect(this.ctx.destination);
-      o.start(); o.stop(this.ctx.currentTime + 0.06);
-    },
-    water() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      const dur = 0.45, sr = this.ctx.sampleRate;
-      const buf = this.ctx.createBuffer(1, sr * dur, sr);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
-      const src = this.ctx.createBufferSource(); src.buffer = buf;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(600, this.ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(1600, this.ctx.currentTime + dur);
-      filter.Q.value = 3.5;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.001, this.ctx.currentTime);
-      g.gain.linearRampToValueAtTime(0.18, this.ctx.currentTime + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-      src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
-      src.start();
-    },
-    pageFlip() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      const dur = 0.16, sr = this.ctx.sampleRate;
-      const buf = this.ctx.createBuffer(1, sr * dur, sr);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
-      const src = this.ctx.createBufferSource(); src.buffer = buf;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'highpass'; filter.frequency.value = 1800;
-      const g = this.ctx.createGain();
-      g.gain.setValueAtTime(0.001, this.ctx.currentTime);
-      g.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-      src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
-      src.start();
-    }
-  };
-
-  // Tüm butonlara otomatik hafif tık sesi
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('button')) RitmSFX.click();
-  });
-
-  // === İLK AÇILIŞ SİHİRBAZI ===
-  let obStep = 1, obData = { gender: '' };
-  function selectObGender(g, el) {
-    obData.gender = g;
-    document.querySelectorAll('.ob-choice').forEach(b => b.style.borderColor = '#334155');
-    el.style.borderColor = '#38bdf8';
-  }
-  function calcObTargets() {
-    const age = +document.getElementById('obAge').value || 25;
-    const h = +document.getElementById('obHeight').value || 175;
-    const w = +document.getElementById('obWeight').value || 70;
-    const act = +document.getElementById('obActivity').value || 1.375;
-    const goal = document.getElementById('obGoal').value;
-    let bmr = (10 * w) + (6.25 * h) - (5 * age) + (obData.gender === 'Kadın' ? -161 : 5);
-    let tdee = Math.round(bmr * act);
-    if (goal === 'lose') tdee -= 400;
-    if (goal === 'gain') tdee += 300;
-    const water = Math.round(w * 35);
-    obData.age = age; obData.height = h; obData.weight = w; obData.calGoal = tdee; obData.waterGoal = water;
-    document.getElementById('obSummaryCal').textContent = tdee + ' kcal';
-    document.getElementById('obSummaryWater').textContent = water + ' ml';
-  }
-  function renderObStep() {
-    document.querySelectorAll('.ob-step').forEach(s => s.style.display = (+s.dataset.step === obStep) ? 'block' : 'none');
-    document.getElementById('obStepText').textContent = `Adım ${obStep} / 4`;
-    document.getElementById('obProgress').style.width = (obStep * 25) + '%';
-    document.getElementById('obBackBtn').style.display = obStep > 1 ? 'inline-block' : 'none';
-    document.getElementById('obNextBtn').textContent = obStep === 4 ? "Ritm'e Başla" : 'Devam Et';
-    if (obStep === 4) calcObTargets();
-  }
-  function obNext() {
-    if (obStep === 1 && !obData.gender) return alert('Lütfen cinsiyet seç.');
-    if (obStep < 4) { obStep++; renderObStep(); }
-    else {
-      localStorage.setItem('ritm_profile', JSON.stringify(obData));
-      localStorage.setItem('ritm_onboarded', '1');
-      document.getElementById('onboardingOverlay').style.display = 'none';
-    }
-  }
-  function obPrev() { if (obStep > 1) { obStep--; renderObStep(); } }
-
-  if (!localStorage.getItem('ritm_onboarded')) {
-    document.getElementById('onboardingOverlay').style.display = 'flex';
-  }
-</script>
 <body>
-  <!-- İLK AÇILIŞ KURULUM SİHİRBAZI -->
-<div id="onboardingOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0b0f14; color:#e2e8f0; padding:24px 20px; overflow-y:auto; flex-direction:column; justify-content:space-between;">
+
+<!-- HER AÇILIŞTA İKON (SPLASH) EKRANI -->
+<div id="firstSplash" style="display:flex; position:fixed; inset:0; z-index:10000; background:linear-gradient(160deg,#0284c7 0%,#0b0f14 100%); flex-direction:column; align-items:center; justify-content:center; color:#fff;">
+  <div style="width:110px; height:110px; border-radius:28px; background:linear-gradient(135deg,#0284c7,#38bdf8); display:flex; align-items:center; justify-content:center; box-shadow:0 20px 50px rgba(2,132,199,0.45); margin-bottom:20px;">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M16 44C24 44 26 32 26 28" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <path d="M28 46C38 44 40 28 38 20" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 48C52 44 54 24 48 12" stroke="white" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div style="font-size:30px; font-weight:800; letter-spacing:1px;">Ritm</div>
+  <div id="splashTimer" style="margin-top:12px; font-size:13px; color:rgba(255,255,255,0.78); font-weight:600;">Açılıyor...</div>
+</div>
+
+<!-- İLK AÇILIŞ YEREL HESAP KURULUM SİHİRBAZI -->
+<div id="onboardingOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0b0f14; color:#e2e8f0; padding:max(28px, calc(env(safe-area-inset-top) + 16px)) 20px 28px; overflow-y:auto; flex-direction:column; justify-content:space-between;">
   <div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-      <span style="color:#38bdf8; font-weight:700; font-size:20px;">Ritm</span>
-      <span id="obStepText" style="font-size:13px; color:#94a3b8;">Adım 1 / 4</span>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <span style="color:#38bdf8; font-weight:800; font-size:21px;">Ritm</span>
+      <span id="obStepText" style="font-size:13px; color:#94a3b8; font-weight:600;">Adım 1 / 4</span>
     </div>
-    <div style="height:4px; background:#1e293b; border-radius:99px; margin-bottom:28px; overflow:hidden;">
-      <div id="obProgress" style="height:100%; width:25%; background:#0284c7; transition:width 0.3s ease;"></div>
+    <div style="height:5px; background:#1e293b; border-radius:99px; margin-bottom:28px; overflow:hidden;">
+      <div id="obProgress" style="height:100%; width:25%; background:linear-gradient(90deg,#0284c7,#38bdf8); transition:width 0.3s ease;"></div>
     </div>
 
-    <!-- Adım 1 -->
+    <!-- Adım 1: Hesap & Profil Fotoğrafı -->
     <div class="ob-step" data-step="1">
-      <h2 style="margin:0 0 8px;">Hoş Geldin</h2>
-      <p style="color:#94a3b8; font-size:14px; margin:0 0 24px;">Sana özel günlük kalori ve su hedefini hesaplayabilmemiz için birkaç kısa bilgi alacağız. Tüm verilerin yalnızca cihazında kalır.</p>
-      <label style="display:block; margin-bottom:8px; font-size:14px;">Cinsiyet</label>
-      <div style="display:flex; gap:12px;">
-        <button type="button" class="ob-choice" onclick="selectObGender('Erkek', this)" style="flex:1; padding:14px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#fff;">Erkek</button>
-        <button type="button" class="ob-choice" onclick="selectObGender('Kadın', this)" style="flex:1; padding:14px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#fff;">Kadın</button>
+      <h2 style="margin:0 0 8px;">Hesabını Oluştur</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 22px;">Bilgilerin ve profil fotoğrafın yalnızca bu cihazda saklanır, hiçbir sunucuya gönderilmez.</p>
+      <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:20px;">
+        <label for="obAvatarInput" style="width:94px; height:94px; border-radius:50%; background:#161e2a; border:2px dashed #38bdf8; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;">
+          <img id="obAvatarPreview" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
+          <span id="obAvatarPlaceholder" style="font-size:12px; color:#38bdf8; text-align:center; font-weight:700;">Fotoğraf<br>Ekle</span>
+        </label>
+        <input id="obAvatarInput" type="file" accept="image/*" style="display:none;" onchange="handleObAvatar(event)">
+      </div>
+      <div class="field">
+        <label>Adın (veya Takma Ad)</label>
+        <input id="obName" type="text" placeholder="Örn: Emin">
+      </div>
+      <label>Cinsiyet</label>
+      <div style="display:flex; gap:12px; margin-top:6px;">
+        <button type="button" data-sfx="none" class="ob-choice" onclick="selectObGender('Erkek', this)" style="flex:1; padding:14px; border-radius:12px; border:2px solid #334155; background:#161e2a; color:#fff; font-weight:700;">Erkek</button>
+        <button type="button" data-sfx="none" class="ob-choice" onclick="selectObGender('Kadın', this)" style="flex:1; padding:14px; border-radius:12px; border:2px solid #334155; background:#161e2a; color:#fff; font-weight:700;">Kadın</button>
       </div>
     </div>
 
-    <!-- Adım 2 -->
+    <!-- Adım 2: Vücut Bilgileri -->
     <div class="ob-step" data-step="2" style="display:none;">
       <h2 style="margin:0 0 8px;">Vücut Bilgilerin</h2>
-      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Yaklaşık değerlerini girebilirsin, istediğin zaman Ayarlar'dan güncelleyebilirsin.</p>
-      <label style="font-size:13px; color:#cbd5e1;">Yaş</label>
-      <input id="obAge" type="number" placeholder="Örn: 27" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
-      <label style="font-size:13px; color:#cbd5e1;">Boy (cm)</label>
-      <input id="obHeight" type="number" placeholder="Örn: 178" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
-      <label style="font-size:13px; color:#cbd5e1;">Kilo (kg)</label>
-      <input id="obWeight" type="number" step="0.1" placeholder="Örn: 78" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Güncel değerlerini gir; istediğin zaman Ayarlar'dan değiştirebilirsin.</p>
+      <div class="field"><label>Yaş</label><input id="obAge" type="number" placeholder="Örn: 27"></div>
+      <div class="field"><label>Boy (cm)</label><input id="obHeight" type="number" placeholder="Örn: 178"></div>
+      <div class="field"><label>Kilo (kg)</label><input id="obWeight" type="number" step="0.1" placeholder="Örn: 78"></div>
     </div>
 
-    <!-- Adım 3 -->
+    <!-- Adım 3: Hareket ve Hedef -->
     <div class="ob-step" data-step="3" style="display:none;">
       <h2 style="margin:0 0 8px;">Hedef ve Hareket</h2>
-      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Günlük yaşam tempona göre hedeflerini belirleyelim.</p>
-      <label style="font-size:13px; color:#cbd5e1;">Günlük Aktivite Düzeyi</label>
-      <select id="obActivity" style="width:100%; padding:12px; margin:6px 0 16px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
-        <option value="1.2">Hareketsiz (Masa başı)</option>
-        <option value="1.375" selected>Az Aktif (Haftada 1-3 gün spor)</option>
-        <option value="1.55">Orta Aktif (Haftada 3-5 gün spor)</option>
-        <option value="1.725">Çok Aktif (Yoğun antrenman)</option>
-      </select>
-      <label style="font-size:13px; color:#cbd5e1;">Hedefin</label>
-      <select id="obGoal" style="width:100%; padding:12px; margin:6px 0 14px; border-radius:10px; border:1px solid #334155; background:#161e2a; color:#fff;">
-        <option value="lose">Kilo Vermek (Yağ Yakımı)</option>
-        <option value="maintain" selected>Kilomu Korumak</option>
-        <option value="gain">Kilo / Kas Almak</option>
-      </select>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Günlük yaşam tempona göre hedeflerini hesaplayalım.</p>
+      <div class="field">
+        <label>Günlük Aktivite Düzeyi</label>
+        <select id="obActivity">
+          <option value="1.2">Hareketsiz (Masa başı)</option>
+          <option value="1.375" selected>Az Aktif (Haftada 1-3 gün spor)</option>
+          <option value="1.55">Orta Aktif (Haftada 3-5 gün spor)</option>
+          <option value="1.725">Çok Aktif (Yoğun antrenman)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Hedefin</label>
+        <select id="obGoal">
+          <option value="lose">Kilo Vermek (Yağ Yakımı)</option>
+          <option value="maintain" selected>Kilomu Korumak</option>
+          <option value="gain">Kilo / Kas Almak</option>
+        </select>
+      </div>
     </div>
 
-    <!-- Adım 4 -->
+    <!-- Adım 4: Özet -->
     <div class="ob-step" data-step="4" style="display:none;">
-      <h2 style="margin:0 0 8px;">Profilin Hazır!</h2>
-      <p style="color:#94a3b8; font-size:14px; margin:0 0 20px;">Girdiğin bilgilere göre önerilen günlük başlangıç hedeflerin:</p>
-      <div style="background:#161e2a; border:1px solid rgba(56,189,248,0.25); border-radius:14px; padding:18px; margin-bottom:16px;">
+      <h2 style="margin:0 0 8px;">Hesabın Hazır!</h2>
+      <p style="color:#94a3b8; font-size:14px; margin:0 0 18px;">Girdiğin bilgilere göre önerilen günlük başlangıç hedeflerin:</p>
+      <div style="background:#161e2a; border:1px solid rgba(56,189,248,0.28); border-radius:14px; padding:18px; margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
           <span style="color:#94a3b8;">Günlük Kalori Hedefi</span>
           <strong id="obSummaryCal" style="color:#38bdf8; font-size:18px;">— kcal</strong>
         </div>
-        <div style="display:flex; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
           <span style="color:#94a3b8;">Günlük Su Hedefi</span>
           <strong id="obSummaryWater" style="color:#38bdf8; font-size:18px;">— ml</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:#94a3b8;">Günlük Spor Hedefi</span>
+          <strong id="obSummarySport" style="color:#38bdf8; font-size:18px;">— kcal</strong>
         </div>
       </div>
       <p style="font-size:12px; color:#64748b;">Bu değerler yaklaşık tahmindir, tıbbi tavsiye niteliği taşımaz.</p>
@@ -632,24 +364,25 @@
   </div>
 
   <div style="display:flex; gap:12px; margin-top:24px;">
-    <button type="button" id="obBackBtn" onclick="obPrev()" style="display:none; padding:14px 18px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#cbd5e1;">Geri</button>
-    <button type="button" id="obNextBtn" onclick="obNext()" style="flex:1; padding:14px; border-radius:12px; border:none; background:#0284c7; color:#fff; font-weight:600;">Devam Et</button>
+    <button type="button" data-sfx="none" id="obBackBtn" onclick="obPrev()" style="display:none; padding:14px 18px; border-radius:12px; border:1px solid #334155; background:#161e2a; color:#cbd5e1; font-weight:700;">Geri</button>
+    <button type="button" data-sfx="none" id="obNextBtn" onclick="obNext()" style="flex:1; padding:14px; border-radius:12px; border:none; background:linear-gradient(135deg,#0284c7,#38bdf8); color:#fff; font-weight:800; font-size:15px;">Devam Et</button>
   </div>
 </div>
+
 <canvas id="confettiCanvas"></canvas>
 <div class="toast" id="toast"></div>
 
 <div class="app-shell">
   <header>
     <div class="brand">
-      <div class="brand-icon">
-        <!-- Özel Ritm Ana İkon SVG -->
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M3 13h4l2.2-6 3.6 11 2.4-7L17 13h4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="brand-icon" id="headerAvatarBox">
+        <svg id="headerDefaultIcon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 17C8 17 9 12 9 10M10 18C14 17 15 11 14 7M15 19C19 17 20 9 18 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
+        <img id="headerAvatarImg" src="" style="display:none;" alt="Profil" />
       </div>
       <div>
-        <h1>Ritm</h1>
+        <h1 id="headerBrandTitle">Ritm</h1>
         <p id="headerDate"></p>
       </div>
     </div>
@@ -671,7 +404,7 @@
           </svg>
           <div class="ring-center">
             <div class="val" id="calEaten">0</div>
-            <div class="lbl">/ <span id="calGoalLbl">2000</span> kcal</div>
+            <div class="lbl">/ <span id="calGoalLbl">0</span> kcal</div>
           </div>
         </div>
         <div class="macros">
@@ -694,11 +427,11 @@
     <div class="card water-card">
       <div>
         <div style="font-size:12px;color:var(--muted);font-weight:700;">Su Takibi</div>
-        <div style="font-size:23px;font-weight:800;margin:2px 0;"><span id="waterVal">0</span> <span style="font-size:13px;color:var(--muted);">/ <span id="waterGoalLbl">2500</span> ml</span></div>
+        <div style="font-size:23px;font-weight:800;margin:2px 0;"><span id="waterVal">0</span> <span style="font-size:13px;color:var(--muted);">/ <span id="waterGoalLbl">0</span> ml</span></div>
         <div class="water-btns">
-          <button class="btn btn-primary btn-sm" onclick="addWater(250)">+250 ml</button>
-          <button class="btn btn-ghost btn-sm" onclick="addWater(500)">+500 ml</button>
-          <button class="btn btn-muted btn-sm" onclick="addWater(-250)">-250</button>
+          <button data-sfx="none" class="btn btn-primary btn-sm" onclick="addWater(250)">+250 ml</button>
+          <button data-sfx="none" class="btn btn-ghost btn-sm" onclick="addWater(500)">+500 ml</button>
+          <button data-sfx="none" class="btn btn-muted btn-sm" onclick="addWater(-250)">-250</button>
         </div>
       </div>
       <div class="water-visual">
@@ -750,7 +483,7 @@
       </div>
       <input id="foodF" type="hidden" value="0" />
       <input id="foodEmoji" type="hidden" value="🍽️" />
-      <button class="btn btn-primary btn-block" onclick="addFood()">Öğüne Kaydet</button>
+      <button data-sfx="none" class="btn btn-primary btn-block" onclick="addFood()">Öğüne Kaydet</button>
     </div>
 
     <div class="card">
@@ -769,7 +502,7 @@
         </div>
         <div style="text-align:right;">
           <div class="sport-hero-sub">Hedef</div>
-          <div style="font-size:15px;font-weight:800;" id="sportGoalText">400 kcal</div>
+          <div style="font-size:15px;font-weight:800;" id="sportGoalText">0 kcal</div>
         </div>
       </div>
       <div class="bar-bg" style="height:10px;background:rgba(255,255,255,0.14);">
@@ -787,7 +520,7 @@
         </div>
         <input type="range" id="sportMin" min="5" max="120" step="5" value="30" oninput="updateSportEstimate()" />
       </div>
-      <button class="btn btn-primary btn-block" onclick="logWorkout()">Antrenmanı Kaydet 🔥</button>
+      <button data-sfx="none" class="btn btn-primary btn-block" onclick="logWorkout()">Antrenmanı Kaydet 🔥</button>
     </div>
 
     <div class="card">
@@ -800,13 +533,13 @@
   <section class="page" id="page-plans">
     <div class="card">
       <div class="card-title">Yeni Plan / Aktivite</div>
-      <div class="field"><label>Başlık</label><input id="planTitle" placeholder="Örn: Tiyatro" /></div>
+      <div class="field"><label>Başlık</label><input id="planTitle" placeholder="Örn: Akşam Yürüyüşü" /></div>
       <div class="grid-2">
         <div class="field"><label>Tarih</label><input id="planDate" type="date" /></div>
         <div class="field"><label>Saat</label><input id="planTime" type="time" value="19:00" /></div>
       </div>
       <div class="grid-2">
-        <div class="field"><label>Konum</label><input id="planLoc" placeholder="Örn: Taksim AKM" /></div>
+        <div class="field"><label>Konum</label><input id="planLoc" placeholder="İsteğe bağlı" /></div>
         <div class="field">
           <label>Kategori</label>
           <select id="planCat">
@@ -818,7 +551,7 @@
           </select>
         </div>
       </div>
-      <button class="btn btn-primary btn-block" onclick="addPlan()">Planı Ekle</button>
+      <button data-sfx="none" class="btn btn-primary btn-block" onclick="addPlan()">Planı Ekle</button>
     </div>
     <div class="card">
       <div class="card-title"><span>Planlarım</span><button class="btn btn-ghost btn-sm" onclick="exportICS()">Takvime Aktar (.ics)</button></div>
@@ -830,9 +563,9 @@
   <section class="page" id="page-calendar">
     <div class="card cal-stage">
       <div class="card-title">
-        <button class="btn btn-muted btn-sm" onclick="shiftMonth(-1)">‹</button>
+        <button data-sfx="none" class="btn btn-muted btn-sm" onclick="shiftMonth(-1)">‹</button>
         <span id="calMonthTitle"></span>
-        <button class="btn btn-muted btn-sm" onclick="shiftMonth(1)">›</button>
+        <button data-sfx="none" class="btn btn-muted btn-sm" onclick="shiftMonth(1)">›</button>
       </div>
       <div class="cal-sheet" id="calSheet">
         <div class="cal-grid" style="margin-bottom:6px;">
@@ -851,7 +584,18 @@
   <!-- 5. SETTINGS PAGE -->
   <section class="page" id="page-settings">
     <div class="card">
-      <div class="card-title">Profil Bilgileri & VKİ</div>
+      <div class="card-title">Yerel Hesap & Profil</div>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+        <label for="uAvatarInput" style="width:64px; height:64px; border-radius:50%; background:var(--bg-elev); border:2px dashed var(--accent); display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0; margin:0;">
+          <img id="uAvatarPreview" src="" style="display:none; width:100%; height:100%; object-fit:cover;">
+          <span id="uAvatarPlaceholder" style="font-size:10px; color:var(--accent-2); text-align:center; font-weight:700;">Foto<br>Değiş</span>
+        </label>
+        <input id="uAvatarInput" type="file" accept="image/*" style="display:none;" onchange="handleSettingsAvatar(event)">
+        <div style="flex:1;">
+          <label>Adın</label>
+          <input id="uName" type="text" placeholder="Adını yaz..." oninput="saveProfile()" />
+        </div>
+      </div>
       <div class="grid-2">
         <div class="field"><label>Boy (cm)</label><input id="uHeight" type="number" oninput="saveProfile()" /></div>
         <div class="field"><label>Kilo (kg)</label><input id="uWeight" type="number" oninput="saveProfile()" /></div>
@@ -883,7 +627,11 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Görünüm & Tema</div>
+      <div class="card-title">Ses & Görünüm</div>
+      <div class="field" style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:14px; font-weight:700;">Ses Efektleri</span>
+        <button data-sfx="none" id="sfxToggleBtn" class="btn btn-ghost btn-sm" onclick="toggleSFX()">Açık 🔊</button>
+      </div>
       <div class="field">
         <label>Mod</label>
         <div class="grid-2">
@@ -914,7 +662,7 @@
       <details>
         <summary>Gizlilik, KVKK ve Yasal Uyarı <span>▾</span></summary>
         <div class="legal-box">
-          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Girdiğiniz beslenme, spor, profil ve plan verileri yalnızca cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır; hiçbir sunucuya aktarılmaz, üçüncü taraflarla paylaşılmaz ve işlenmez.<br><br>
+          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Girdiğiniz beslenme, spor, profil, fotoğraf ve plan verileri yalnızca cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır; hiçbir sunucuya aktarılmaz, üçüncü taraflarla paylaşılmaz ve işlenmez.<br><br>
           <strong>Hukuki Sorumluluk Reddi:</strong> Uygulama içerisinde sunulan kalori, makro besin, egzersiz enerji harcaması (MET) ve Vücut Kitle İndeksi (VKİ) hesaplamaları yalnızca bilgilendirme amaçlı <em>yaklaşık tahminlerdir</em>. Bu değerler kesin sonuç niteliği taşımaz; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Beslenme ve egzersiz programlarınız için uzman bir hekime veya diyetisyene danışmanız önerilir.
         </div>
       </details>
@@ -957,11 +705,121 @@
 </div>
 
 <script>
-const KEY = 'ritm_v2_state';
+const KEY = 'ritm_v3_state';
 const TODAY = new Date().toISOString().slice(0,10);
 
+/* === SES MOTORU (Her eylem için tamamen farklı sesler) === */
+const RitmSFX = {
+  ctx: null,
+  enabled: localStorage.getItem('ritm_sfx') !== 'off',
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  click() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(600, t);
+    o.frequency.exponentialRampToValueAtTime(280, t + 0.04);
+    g.gain.setValueAtTime(0.055, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.05);
+  },
+  water() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, dur = 0.85, sr = this.ctx.sampleRate;
+    const buf = this.ctx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'bandpass'; f.Q.value = 4.2;
+    f.frequency.setValueAtTime(380, t);
+    f.frequency.exponentialRampToValueAtTime(920, t + 0.35);
+    f.frequency.exponentialRampToValueAtTime(1550, t + dur);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.24, t + 0.12);
+    g.gain.setValueAtTime(0.2, t + 0.52);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    src.start(t);
+  },
+  workout() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    [440, 659].forEach((freq, i) => {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, t + i * 0.09);
+      g.gain.setValueAtTime(0.001, t + i * 0.09);
+      g.gain.linearRampToValueAtTime(0.14, t + i * 0.09 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.24);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.26);
+    });
+  },
+  foodAdd() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(360, t); o.frequency.exponentialRampToValueAtTime(540, t + 0.09);
+    g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t + 0.13);
+  },
+  pageFlip() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, dur = 0.22, sr = this.ctx.sampleRate;
+    const buf = this.ctx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.setValueAtTime(2200, t);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.15, t + 0.04); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination);
+    src.start(t);
+  },
+  confetti() {
+    if (!this.enabled) return;
+    this.init(); if (!this.ctx) return;
+    const t = this.ctx.currentTime, sr = this.ctx.sampleRate;
+    const buf = this.ctx.createBuffer(1, sr * 0.18, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const pg = this.ctx.createGain(); pg.gain.setValueAtTime(0.28, t); pg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    src.connect(pg); pg.connect(this.ctx.destination); src.start(t);
+    [523, 659, 784, 1046].forEach((freq, i) => {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, t + 0.08 + i * 0.08);
+      g.gain.setValueAtTime(0.1, t + 0.08 + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.08 + i * 0.08 + 0.35);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(t + 0.08 + i * 0.08); o.stop(t + 0.08 + i * 0.08 + 0.36);
+    });
+  }
+};
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (btn && btn.dataset.sfx !== 'none') RitmSFX.click();
+});
+
+function toggleSFX() {
+  RitmSFX.enabled = !RitmSFX.enabled;
+  localStorage.setItem('ritm_sfx', RitmSFX.enabled ? 'on' : 'off');
+  document.getElementById('sfxToggleBtn').textContent = RitmSFX.enabled ? 'Açık 🔊' : 'Kapalı 🔇';
+  if (RitmSFX.enabled) RitmSFX.click();
+}
+
 const FOOD_DB = [
-  // Kahvaltılık
   { keys:['yumurta','haslanmis yumurta'], name:'Haşlanmış Yumurta (2 adet)', cal:155, p:13, c:1, f:11, emoji:'🍳' },
   { keys:['omlet'], name:'Peynirli Omlet', cal:240, p:16, c:2, f:19, emoji:'🍳' },
   { keys:['menemen'], name:'Menemen', cal:220, p:12, c:10, f:15, emoji:'🥘' },
@@ -975,13 +833,11 @@ const FOOD_DB = [
   { keys:['karisik tost','karışık tost'], name:'Karışık Tost', cal:410, p:19, c:38, f:20, emoji:'🥪' },
   { keys:['yulaf','yulaf ezmesi'], name:'Yulaf Ezmesi (Sütlü)', cal:250, p:10, c:38, f:6, emoji:'🥣' },
   { keys:['ekmek','tam bugday ekmek'], name:'Ekmek (2 dilim)', cal:135, p:5, c:26, f:1, emoji:'🍞' },
-  // Çorbalar
   { keys:['mercimek','mercimek corbasi','mercimek çorbası'], name:'Mercimek Çorbası', cal:140, p:8, c:20, f:3, emoji:'🍲' },
   { keys:['ezogelin'], name:'Ezogelin Çorbası', cal:150, p:6, c:22, f:4, emoji:'🍲' },
   { keys:['yayla','yayla corbasi'], name:'Yayla Çorbası', cal:120, p:5, c:14, f:5, emoji:'🍲' },
   { keys:['tarhana'], name:'Tarhana Çorbası', cal:135, p:5, c:21, f:3, emoji:'🍲' },
   { keys:['tavuk suyu','tavuk corbasi'], name:'Tavuk Suyu Çorba', cal:110, p:9, c:10, f:4, emoji:'🍲' },
-  // Ana Yemekler & Döner / Kebap
   { keys:['tavuk doner','tavuk dürüm','tavuk durum'], name:'Tavuk Döner Dürüm', cal:490, p:29, c:46, f:20, emoji:'🥙' },
   { keys:['et doner','et dürüm','doner','dürüm'], name:'Et Döner Dürüm', cal:560, p:31, c:45, f:28, emoji:'🥙' },
   { keys:['iskender'], name:'İskender Kebap', cal:780, p:42, c:62, f:40, emoji:'🥩' },
@@ -997,7 +853,6 @@ const FOOD_DB = [
   { keys:['mantı','manti'], name:'Mantı (Yoğurtlu)', cal:430, p:18, c:58, f:14, emoji:'🥟' },
   { keys:['balik','balık','somon','levrek'], name:'Izgara Balık', cal:290, p:34, c:0, f:17, emoji:'🐟' },
   { keys:['ton baligi','ton balığı'], name:'Ton Balığı (Konserve)', cal:180, p:28, c:0, f:7, emoji:'🐟' },
-  // Pilav / Makarna / Fast Food
   { keys:['pilav','pirinc pilavi','pirinç pilavı'], name:'Pirinç Pilavı', cal:260, p:4, c:46, f:6, emoji:'🍚' },
   { keys:['bulgur','bulgur pilavi'], name:'Bulgur Pilavı', cal:210, p:6, c:38, f:4, emoji:'🍚' },
   { keys:['makarna','spagetti'], name:'Makarna', cal:310, p:10, c:56, f:5, emoji:'🍝' },
@@ -1005,14 +860,12 @@ const FOOD_DB = [
   { keys:['pizza'], name:'Pizza (2 dilim)', cal:480, p:20, c:56, f:19, emoji:'🍕' },
   { keys:['patates','patates kizartmasi'], name:'Patates Kızartması', cal:310, p:4, c:40, f:15, emoji:'🍟' },
   { keys:['cigkofte','çiğköfte','çiğ köfte'], name:'Çiğ Köfte Dürüm', cal:320, p:8, c:58, f:6, emoji:'🌯' },
-  // Salata / Meyve / Süt Ürünü
   { keys:['salata','coban salata','çoban salata','sezar'], name:'Salata', cal:95, p:2, c:10, f:5, emoji:'🥗' },
   { keys:['yogurt','yoğurt'], name:'Yoğurt (1 kase)', cal:110, p:6, c:8, f:6, emoji:'🫙' },
   { keys:['elma'], name:'Elma', cal:95, p:0, c:25, f:0, emoji:'🍎' },
   { keys:['muz'], name:'Muz', cal:105, p:1, c:27, f:0, emoji:'🍌' },
   { keys:['portakal','mandalina'], name:'Portakal', cal:65, p:1, c:16, f:0, emoji:'🍊' },
   { keys:['badem','ceviz','kuruyemis','kuruyemiş'], name:'Kuruyemiş (1 avuç)', cal:170, p:5, c:6, f:15, emoji:'🥜' },
-  // Tatlı & İçecek
   { keys:['baklava'], name:'Baklava (2 dilim)', cal:330, p:5, c:42, f:16, emoji:'🍯' },
   { keys:['sutlac','sütlaç'], name:'Sütlaç', cal:260, p:6, c:46, f:6, emoji:'🍮' },
   { keys:['ekler'], name:'Ekler (2 adet)', cal:280, p:5, c:30, f:16, emoji:'🧁' },
@@ -1032,16 +885,16 @@ const SPORTS = [
   { id:'football', name:'Futbol', emoji:'⚽', met:8.5, bg:'linear-gradient(135deg,#16a34a,#4ade80)' }
 ];
 
+/* Ezbere veri yok: tüm değerler sıfırdan başlar */
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
-  prefs: { theme:'dark', accent:'emerald', card:'rounded' },
-  profile: { height:178, weight:78, age:27, gender:'Erkek' },
-  goals: { cal:2100, water:2500, sport:400 },
-  water: 750,
+  onboarded: false,
+  prefs: { theme:'dark', accent:'ocean', card:'rounded' },
+  profile: { name:'', avatar:'', height:0, weight:0, age:0, gender:'' },
+  goals: { cal:2000, water:2500, sport:400 },
+  water: 0,
   foods: [],
   workouts: [],
-  plans: [
-    { id:1, title:'Tiyatro', date:TODAY, time:'19:00', loc:'Taksim AKM', cat:'🎭', done:false }
-  ]
+  plans: []
 };
 
 let currentTab = 'diet';
@@ -1054,40 +907,45 @@ let celebrated = { cal:false, water:false, sport:false };
 function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function norm(s) {
   return (s||'').toLowerCase().trim()
     .replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c');
 }
 
-/* Header pill updates based on active tab */
+function updateHeaderBrand() {
+  const name = state.profile.name ? state.profile.name : 'Ritm';
+  document.getElementById('headerBrandTitle').textContent = name;
+  const img = document.getElementById('headerAvatarImg');
+  const def = document.getElementById('headerDefaultIcon');
+  if (state.profile.avatar) {
+    img.src = state.profile.avatar; img.style.display = 'block'; def.style.display = 'none';
+  } else {
+    img.style.display = 'none'; def.style.display = 'block';
+  }
+}
+
 function updateHeaderPill() {
   const pill = document.getElementById('energyPill');
   const val = document.getElementById('headerKcalVal');
   if (currentTab === 'diet') {
-    pill.classList.remove('hidden');
-    val.textContent = state.foods.reduce((a,b)=>a+b.cal,0);
+    pill.classList.remove('hidden'); val.textContent = state.foods.reduce((a,b)=>a+b.cal,0);
   } else if (currentTab === 'sport') {
-    pill.classList.remove('hidden');
-    val.textContent = state.workouts.reduce((a,b)=>a+b.kcal,0);
+    pill.classList.remove('hidden'); val.textContent = state.workouts.reduce((a,b)=>a+b.kcal,0);
   } else {
     pill.classList.add('hidden');
   }
 }
 
-/* Confetti */
 function launchConfetti() {
-  const canvas = document.getElementById('confettiCanvas');
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const pieces = Array.from({length:70}, () => ({
+  RitmSFX.confetti();
+  const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const pieces = Array.from({length:75}, () => ({
     x: canvas.width/2, y: canvas.height*0.35,
-    vx: (Math.random()-0.5)*11, vy: Math.random()*-10 - 3,
+    vx: (Math.random()-0.5)*12, vy: Math.random()*-11 - 3,
     size: Math.random()*7+4, color:['#10b981','#38bdf8','#f59e0b','#f43f5e','#a78bfa'][Math.floor(Math.random()*5)],
     rot: Math.random()*360, vr: (Math.random()-0.5)*10
   }));
@@ -1112,6 +970,7 @@ function applyPrefs() {
   document.documentElement.dataset.accent = state.prefs.accent;
   document.documentElement.dataset.card = state.prefs.card;
   document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.s === state.prefs.accent));
+  document.getElementById('sfxToggleBtn').textContent = RitmSFX.enabled ? 'Açık 🔊' : 'Kapalı 🔇';
 }
 function setPref(k, v) { state.prefs[k] = v; applyPrefs(); save(); }
 function switchTab(tab) {
@@ -1124,6 +983,75 @@ function switchTab(tab) {
   if (tab === 'calendar') renderCalendar();
 }
 
+/* === ONBOARDING (Yerel Hesap Kurulumu) === */
+let obStep = 1;
+let obTemp = { name:'', avatar:'', gender:'' };
+function handleObAvatar(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = (ev) => {
+    obTemp.avatar = ev.target.result;
+    const img = document.getElementById('obAvatarPreview');
+    img.src = obTemp.avatar; img.style.display = 'block';
+    document.getElementById('obAvatarPlaceholder').style.display = 'none';
+  };
+  r.readAsDataURL(file);
+}
+function selectObGender(g, el) {
+  obTemp.gender = g; RitmSFX.click();
+  document.querySelectorAll('.ob-choice').forEach(b => b.style.borderColor = '#334155');
+  el.style.borderColor = '#38bdf8';
+}
+function calcObTargets() {
+  const age = +document.getElementById('obAge').value || 25;
+  const h = +document.getElementById('obHeight').value || 175;
+  const w = +document.getElementById('obWeight').value || 70;
+  const act = +document.getElementById('obActivity').value || 1.375;
+  const goal = document.getElementById('obGoal').value;
+  let bmr = (10 * w) + (6.25 * h) - (5 * age) + (obTemp.gender === 'Kadın' ? -161 : 5);
+  let tdee = Math.round(bmr * act) + (goal === 'lose' ? -400 : goal === 'gain' ? 300 : 0);
+  const water = Math.round(w * 35);
+  const sport = goal === 'lose' ? 450 : goal === 'gain' ? 350 : 400;
+  obTemp.age = age; obTemp.height = h; obTemp.weight = w;
+  obTemp.cal = tdee; obTemp.water = water; obTemp.sport = sport;
+  document.getElementById('obSummaryCal').textContent = tdee + ' kcal';
+  document.getElementById('obSummaryWater').textContent = water + ' ml';
+  document.getElementById('obSummarySport').textContent = sport + ' kcal';
+}
+function renderObStep() {
+  document.querySelectorAll('.ob-step').forEach(s => s.style.display = (+s.dataset.step === obStep) ? 'block' : 'none');
+  document.getElementById('obStepText').textContent = `Adım ${obStep} / 4`;
+  document.getElementById('obProgress').style.width = (obStep * 25) + '%';
+  document.getElementById('obBackBtn').style.display = obStep > 1 ? 'inline-block' : 'none';
+  document.getElementById('obNextBtn').textContent = obStep === 4 ? "Ritm'e Başla" : 'Devam Et';
+  if (obStep === 4) calcObTargets();
+}
+function obNext() {
+  if (obStep === 1) {
+    obTemp.name = (document.getElementById('obName').value || '').trim();
+    if (!obTemp.name) return toast('Lütfen adını gir');
+    if (!obTemp.gender) return toast('Lütfen cinsiyet seç');
+  }
+  if (obStep === 2) {
+    if (!+document.getElementById('obAge').value || !+document.getElementById('obHeight').value || !+document.getElementById('obWeight').value) {
+      return toast('Lütfen yaş, boy ve kilonu gir');
+    }
+  }
+  if (obStep < 4) {
+    RitmSFX.pageFlip(); obStep++; renderObStep();
+  } else {
+    state.onboarded = true;
+    state.profile = { name: obTemp.name, avatar: obTemp.avatar, age: obTemp.age, height: obTemp.height, weight: obTemp.weight, gender: obTemp.gender };
+    state.goals = { cal: obTemp.cal, water: obTemp.water, sport: obTemp.sport };
+    save();
+    document.getElementById('onboardingOverlay').style.display = 'none';
+    updateHeaderBrand(); loadSettings(); renderDiet(); renderWorkouts(); updateSportEstimate();
+    launchConfetti();
+    toast(`Hoş geldin, ${state.profile.name}!`);
+  }
+}
+function obPrev() { if (obStep > 1) { RitmSFX.pageFlip(); obStep--; renderObStep(); } }
+
 /* Diet */
 function clearFoodFields() {
   document.getElementById('foodCal').value = '';
@@ -1132,16 +1060,11 @@ function clearFoodFields() {
   document.getElementById('foodF').value = '0';
   document.getElementById('foodEmoji').value = '🍽️';
 }
-
 function estimateFood() {
   const q = norm(document.getElementById('foodName').value);
   const mult = parseFloat(document.getElementById('foodPortion').value || 1);
   const hint = document.getElementById('estimateHint');
-  if (q.length < 3) {
-    clearFoodFields();
-    hint.className = 'estimate-hint';
-    return;
-  }
+  if (q.length < 3) { clearFoodFields(); hint.className = 'estimate-hint'; return; }
   const match = FOOD_DB.find(item => item.keys.some(k => {
     const nk = norm(k);
     return q === nk || (q.length >= 4 && nk.includes(q)) || q.includes(nk);
@@ -1160,7 +1083,6 @@ function estimateFood() {
     hint.textContent = 'Kayıtlı tahmin bulunamadı. Kaloriyi manuel girin.';
   }
 }
-
 function addFood() {
   const name = document.getElementById('foodName').value.trim();
   const cal = parseInt(document.getElementById('foodCal').value || 0, 10);
@@ -1178,8 +1100,8 @@ function addFood() {
   save(); renderDiet();
   const total = state.foods.reduce((a,b)=>a+b.cal,0);
   if (total >= state.goals.cal && !celebrated.cal) { celebrated.cal = true; launchConfetti(); toast('Günlük kalori hedefine ulaştın! 🎉'); }
+  else { RitmSFX.foodAdd(); }
 }
-
 function deleteFood(id) { state.foods = state.foods.filter(f => f.id !== id); save(); renderDiet(); }
 
 let pourTimer = null;
@@ -1187,19 +1109,17 @@ function addWater(delta) {
   state.water = Math.max(0, state.water + delta);
   save();
   if (delta > 0) {
+    RitmSFX.water();
     const p = document.getElementById('pitcherSvg'), s = document.getElementById('pourStream');
-    p.classList.remove('pouring');
-    s.classList.remove('pouring');
+    p.classList.remove('pouring'); s.classList.remove('pouring');
     clearTimeout(pourTimer);
     requestAnimationFrame(() => {
       void p.getBoundingClientRect();
-      p.classList.add('pouring');
-      s.classList.add('pouring');
-      pourTimer = setTimeout(() => {
-        p.classList.remove('pouring');
-        s.classList.remove('pouring');
-      }, 920);
+      p.classList.add('pouring'); s.classList.add('pouring');
+      pourTimer = setTimeout(() => { p.classList.remove('pouring'); s.classList.remove('pouring'); }, 920);
     });
+  } else {
+    RitmSFX.click();
   }
   renderDiet();
   if (state.water >= state.goals.water && !celebrated.water) { celebrated.water = true; launchConfetti(); toast('Su hedefine ulaştın! 💧'); }
@@ -1220,11 +1140,9 @@ function renderDiet() {
   document.getElementById('pBar').style.width = Math.min(100, p/140*100) + '%';
   document.getElementById('cBar').style.width = Math.min(100, c/250*100) + '%';
   document.getElementById('fBar').style.width = Math.min(100, f/75*100) + '%';
-
   document.getElementById('waterVal').textContent = state.water;
   document.getElementById('waterGoalLbl').textContent = state.goals.water;
   document.getElementById('waterLevel').style.height = Math.min(100, state.water / Math.max(1, state.goals.water) * 100) + '%';
-
   document.getElementById('foodCount').textContent = state.foods.length + ' kayıt';
   document.getElementById('foodList').innerHTML = state.foods.length ? state.foods.map(x => `
     <div class="food-item">
@@ -1246,11 +1164,11 @@ function renderSportGrid() {
     </div>`).join('');
   updateSportEstimate();
 }
-function selectSport(id) { selectedSport = SPORTS.find(s => s.id === id); renderSportGrid(); }
+function selectSport(id) { RitmSFX.click(); selectedSport = SPORTS.find(s => s.id === id); renderSportGrid(); }
 function updateSportEstimate() {
   const min = parseInt(document.getElementById('sportMin').value, 10);
   document.getElementById('sportMinLbl').textContent = min;
-  const kcal = Math.round(selectedSport.met * (state.profile.weight || 75) * (min / 60));
+  const kcal = Math.round(selectedSport.met * (state.profile.weight || 70) * (min / 60));
   document.getElementById('sportEstLbl').textContent = kcal + ' kcal';
   return kcal;
 }
@@ -1260,11 +1178,11 @@ function logWorkout() {
   state.workouts.unshift({ id:Date.now(), name:selectedSport.name, emoji:selectedSport.emoji, min, kcal });
   save(); renderWorkouts();
   const pill = document.getElementById('energyPill'), flame = document.getElementById('flameBadge');
-  pill.classList.remove('bump'); flame.classList.remove('active');
-  void pill.offsetWidth;
+  pill.classList.remove('bump'); flame.classList.remove('active'); void pill.offsetWidth;
   pill.classList.add('bump'); flame.classList.add('active');
   const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
   if (burned >= state.goals.sport && !celebrated.sport) { celebrated.sport = true; launchConfetti(); toast('Spor hedefini tamamladın! 🔥'); }
+  else { RitmSFX.workout(); }
 }
 function renderWorkouts() {
   const burned = state.workouts.reduce((a,b)=>a+b.kcal,0);
@@ -1293,6 +1211,7 @@ function addPlan() {
   });
   document.getElementById('planTitle').value = '';
   document.getElementById('planLoc').value = '';
+  RitmSFX.workout();
   save(); renderPlans(); toast('Plan eklendi');
 }
 function togglePlan(id) {
@@ -1324,12 +1243,12 @@ function exportICS() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_planlar.ics'; a.click();
 }
 function shiftMonth(dir) {
+  RitmSFX.pageFlip();
   calMonth += dir;
   if (calMonth < 0) { calMonth = 11; calYear--; }
   if (calMonth > 11) { calMonth = 0; calYear++; }
   const sheet = document.getElementById('calSheet');
-  sheet.classList.remove('flip-next','flip-prev');
-  void sheet.offsetWidth;
+  sheet.classList.remove('flip-next','flip-prev'); void sheet.offsetWidth;
   sheet.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
   renderCalendar();
 }
@@ -1356,26 +1275,43 @@ function renderCalendar() {
 }
 
 /* Profile & Goals */
+function handleSettingsAvatar(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = (ev) => {
+    state.profile.avatar = ev.target.result;
+    save(); loadSettings(); updateHeaderBrand(); toast('Profil fotoğrafı güncellendi');
+  };
+  r.readAsDataURL(file);
+}
 function loadSettings() {
-  document.getElementById('uHeight').value = state.profile.height;
-  document.getElementById('uWeight').value = state.profile.weight;
-  document.getElementById('uAge').value = state.profile.age;
-  document.getElementById('uGender').value = state.profile.gender;
+  document.getElementById('uName').value = state.profile.name || '';
+  document.getElementById('uHeight').value = state.profile.height || '';
+  document.getElementById('uWeight').value = state.profile.weight || '';
+  document.getElementById('uAge').value = state.profile.age || '';
+  document.getElementById('uGender').value = state.profile.gender || 'Erkek';
   document.getElementById('gCal').value = state.goals.cal;
   document.getElementById('gWater').value = state.goals.water;
   document.getElementById('gSport').value = state.goals.sport;
+  const av = document.getElementById('uAvatarPreview'), ph = document.getElementById('uAvatarPlaceholder');
+  if (state.profile.avatar) { av.src = state.profile.avatar; av.style.display = 'block'; ph.style.display = 'none'; }
+  else { av.style.display = 'none'; ph.style.display = 'block'; }
   calcBMI();
 }
 function saveProfile() {
-  state.profile.height = parseFloat(document.getElementById('uHeight').value || 170);
-  state.profile.weight = parseFloat(document.getElementById('uWeight').value || 70);
-  state.profile.age = parseInt(document.getElementById('uAge').value || 25, 10);
+  state.profile.name = (document.getElementById('uName').value || '').trim();
+  state.profile.height = parseFloat(document.getElementById('uHeight').value || 0);
+  state.profile.weight = parseFloat(document.getElementById('uWeight').value || 0);
+  state.profile.age = parseInt(document.getElementById('uAge').value || 0, 10);
   state.profile.gender = document.getElementById('uGender').value;
-  save(); calcBMI(); updateSportEstimate();
+  save(); calcBMI(); updateSportEstimate(); updateHeaderBrand();
 }
 function calcBMI() {
-  const h = (state.profile.height || 170) / 100;
-  const bmi = (state.profile.weight || 70) / (h * h);
+  if (!state.profile.height || !state.profile.weight) {
+    document.getElementById('bmiResult').textContent = '—'; return;
+  }
+  const h = state.profile.height / 100;
+  const bmi = state.profile.weight / (h * h);
   let lbl = 'Normal';
   if (bmi < 18.5) lbl = 'Zayıf'; else if (bmi >= 25 && bmi < 30) lbl = 'Fazla Kilolu'; else if (bmi >= 30) lbl = 'Obez';
   document.getElementById('bmiResult').textContent = `${bmi.toFixed(1)} · ${lbl}`;
@@ -1406,7 +1342,7 @@ function toggleTimerRun() {
   document.getElementById('timerStartBtn').textContent = 'Duraklat';
   tInt = setInterval(() => {
     if (tMode === 'sw') tSec++;
-    else { tSec--; if (tSec <= 0) { resetTimer(); toast('Süre doldu! ⏱️'); return; } }
+    else { tSec--; if (tSec <= 0) { resetTimer(); RitmSFX.confetti(); toast('Süre doldu! ⏱️'); return; } }
     const txt = fmtTime(tSec);
     document.getElementById('timerDisplay').textContent = txt;
     document.getElementById('fabTimeTxt').textContent = txt;
@@ -1420,10 +1356,33 @@ function resetTimer() {
   document.getElementById('timerStartBtn').textContent = 'Başlat';
 }
 
-/* Init */
+/* Init + Her Açılışta Splash Ekranı */
 document.getElementById('headerDate').textContent = new Date().toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' });
 document.getElementById('planDate').value = TODAY;
-applyPrefs(); loadSettings(); renderDiet(); renderSportGrid(); renderWorkouts(); renderPlans(); renderCalendar(); updateHeaderPill();
+applyPrefs(); updateHeaderBrand(); loadSettings(); renderDiet(); renderSportGrid(); renderWorkouts(); renderPlans(); renderCalendar(); updateHeaderPill();
+
+(function startSplash() {
+  const splash = document.getElementById('firstSplash');
+  const ob = document.getElementById('onboardingOverlay');
+  const tEl = document.getElementById('splashTimer');
+  if (!state.onboarded) {
+    let sec = 10;
+    tEl.textContent = sec + ' saniye...';
+    const iv = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(iv);
+        splash.style.display = 'none';
+        ob.style.display = 'flex';
+      } else {
+        tEl.textContent = sec + ' saniye...';
+      }
+    }, 1000);
+  } else {
+    tEl.textContent = state.profile.name ? `Tekrar hoş geldin, ${state.profile.name}` : 'Açılıyor...';
+    setTimeout(() => { splash.style.display = 'none'; }, 2500);
+  }
+})();
 </script>
 </body>
 </html>
