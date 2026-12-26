@@ -10,10 +10,15 @@ jobs:
 
     steps:
       - name: Java 17 kur
-        
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
       - name: Daha once anahtar olusturulmus mu kontrol et
         env:
           GH_TOKEN: ${{ secrets.RITM_SECRETS_TOKEN }}
+        shell: bash
         run: |
           set -euo pipefail
 
@@ -31,12 +36,7 @@ jobs:
             fi
           done
 
-          echo "Mevcut imza Secret'i bulunamadi. Kurulum guvenle devam edebilir."
-
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+          echo "Mevcut imza Secret'i bulunamadi. Kurulum devam edebilir."
 
       - name: Kalici imza anahtari olustur
         shell: bash
@@ -134,5 +134,6 @@ jobs:
 
       - name: Gecici dosyalari temizle
         if: always()
+        shell: bash
         run: |
           rm -f "$RUNNER_TEMP/ritm-release.keystore"
