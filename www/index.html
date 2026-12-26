@@ -270,6 +270,8 @@
   #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
   details summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   .legal-box { margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--muted); background: var(--bg-elev); padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); }
+  .privacy-notice-link { color:#38bdf8; font-weight:800; text-decoration:none; }
+  .privacy-notice-link:focus-visible { outline:2px solid #38bdf8; outline-offset:3px; border-radius:4px; }
 </style>
 </head>
 <body>
@@ -285,6 +287,19 @@
   </div>
   <div id="splashTimer" style="margin-top:2px; font-size:13px; color:rgba(255,255,255,0.82); font-weight:700; letter-spacing:.2px;">Yükleniyor...</div>
   <div style="font-size:30px; font-weight:800; letter-spacing:1px; margin-top:10px;">Ritm</div>
+</div>
+
+<!-- İLK AÇILIŞ AYDINLATMA BİLGİLENDİRMESİ: AÇIK RIZA DEĞİLDİR -->
+<div id="privacyNoticeOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyNoticeTitle" style="display:none; position:fixed; inset:0; z-index:9998; background:#0b0f14; color:#e2e8f0; padding:max(30px, calc(env(safe-area-inset-top) + 20px)) 22px max(28px, calc(env(safe-area-inset-bottom) + 18px)); overflow-y:auto; flex-direction:column; justify-content:center;">
+  <div style="width:64px; height:64px; border-radius:19px; display:grid; place-items:center; background:rgba(14,165,233,.15); border:1px solid rgba(56,189,248,.28); font-size:30px; margin-bottom:22px;">🔒</div>
+  <div style="color:#38bdf8; font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:9px;">Gizlilik bilgilendirmesi</div>
+  <h2 id="privacyNoticeTitle" style="font-size:26px; line-height:1.2; margin:0 0 13px; color:#f8fafc;">Verilerin senin kontrolünde</h2>
+  <p style="color:#cbd5e1; font-size:15px; line-height:1.65; margin-bottom:15px;">Ritm'de oluşturduğun profil, beslenme, su, egzersiz ve plan kayıtları uygulamanın yerel depolama alanında, bu cihazda tutulacak şekilde tasarlanmıştır.</p>
+  <p style="color:#94a3b8; font-size:13px; line-height:1.6; margin-bottom:18px;">Cihaz güvenliği ve dışa aktardığın yedek dosyaların korunması önemlidir. Verilerin nasıl işlendiğini, haklarını ve iletişim bilgilerini aydınlatma metninde inceleyebilirsin.</p>
+  <a class="privacy-notice-link" href="privacy.html" target="_blank" rel="noopener">Aydınlatma Metnini Görüntüle ↗</a>
+  <div style="height:1px; background:#263445; margin:25px 0 17px;"></div>
+  <p style="font-size:12px; line-height:1.55; color:#94a3b8; margin-bottom:20px;">Bu bilgilendirme ekranı açık rıza talebi değildir. “Devam Et” seçeneği, kişisel verilerinin işlenmesine açık rıza verdiğin anlamına gelmez.</p>
+  <button type="button" data-sfx="none" onclick="continuePrivacyNotice()" style="width:100%; padding:15px; border:0; border-radius:13px; background:linear-gradient(135deg,#0284c7,#38bdf8); color:#fff; font-weight:800; font-size:15px;">Devam Et</button>
 </div>
 
 <!-- İLK AÇILIŞ YEREL HESAP KURULUM SİHİRBAZI -->
@@ -659,8 +674,8 @@
       <details>
         <summary>Gizlilik, KVKK ve Yasal Uyarı <span>▾</span></summary>
         <div class="legal-box">
-          <strong>Veri İşleme & Gizlilik:</strong> Ritm uygulaması tamamen çevrimdışı (offline) çalışır. Beslenme, spor, profil ve plan bilgileriniz cihazınızın yerel depolama alanında (<code>localStorage</code>) saklanır. Verileriniz Ritm tarafından bir sunucuya gönderilmez; hesaplamalar cihazınızda yapılır.<br><br>
-          <strong>Hukuki Sorumluluk Reddi:</strong> Uygulama içerisinde sunulan kalori, makro besin, egzersiz enerji harcaması (MET) ve Vücut Kitle İndeksi (VKİ) hesaplamaları yalnızca bilgilendirme amaçlı <em>yaklaşık tahminlerdir</em>. Bu değerler kesin sonuç niteliği taşımaz; tıbbi tavsiye, tanı veya tedavi yerine geçmez. Beslenme ve egzersiz programlarınız için uzman bir hekime veya diyetisyene danışmanız önerilir.
+          <strong>Veri İşleme & Gizlilik:</strong> Ritm, profil, beslenme, su, egzersiz ve plan kayıtlarını cihazındaki yerel depolama alanında tutacak şekilde tasarlanmıştır. Cihazına erişimi koruman ve dışa aktardığın yedek dosyalarını güvenli saklaman önemlidir. Veri işleme ayrıntıları ve KVKK kapsamındaki hakların için <a href="privacy.html" target="_blank" rel="noopener">Gizlilik ve Aydınlatma Metnini görüntüle</a>.<br><br>
+          <strong>Sağlık Uyarısı:</strong> Kalori, makro besin, egzersiz enerji harcaması (MET) ve Vücut Kitle İndeksi (VKİ) hesaplamaları yaklaşık tahminlerdir; tıbbi tavsiye, tanı veya tedavi yerine geçmez.
         </div>
       </details>
     </div>
@@ -1569,6 +1584,19 @@ function switchTab(tab) {
   if (tab === 'calendar') renderCalendar();
 }
 
+/* === KVKK AYDINLATMA SUNUMU === */
+const PRIVACY_NOTICE_VERSION = '2026-12-26-v1';
+function continuePrivacyNotice() {
+  // Bu kayıt açık rıza değildir; yalnızca bilgilendirme ekranının sunulduğu sürümü saklar.
+  state.privacyNoticeVersion = PRIVACY_NOTICE_VERSION;
+  state.privacyNoticePresentedAt = new Date().toISOString();
+  if (!save()) return;
+  document.getElementById('privacyNoticeOverlay').style.display = 'none';
+  if (!state.onboarded) {
+    document.getElementById('onboardingOverlay').style.display = 'flex';
+  }
+}
+
 /* === ONBOARDING (Yerel Hesap Kurulumu) === */
 let obStep = 1;
 let obTemp = { name:'', gender:'' };
@@ -1981,7 +2009,10 @@ save(); applyPrefs(); updateHeaderBrand(); loadSettings(); renderDiet(); renderS
   tEl.textContent = 'Yükleniyor...';
   setTimeout(() => {
     splash.style.display = 'none';
-    if (!state.onboarded) {
+    const privacyNotice = document.getElementById('privacyNoticeOverlay');
+    if (state.privacyNoticeVersion !== PRIVACY_NOTICE_VERSION) {
+      privacyNotice.style.display = 'flex';
+    } else if (!state.onboarded) {
       ob.style.display = 'flex';
     }
   }, 5000);
