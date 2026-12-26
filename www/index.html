@@ -682,8 +682,10 @@
 
     <div class="grid-2">
       <button class="btn btn-ghost" onclick="exportBackup()">JSON Yedek Al</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('backupFileInput').click()">JSON Yedek Geri Yükle</button>
       <button class="btn btn-danger" onclick="resetAll()">Verileri Sıfırla</button>
     </div>
+    <input id="backupFileInput" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
   </section>
 
   <!-- Bottom Navigation -->
@@ -1963,19 +1965,111 @@ function saveGoals() {
 }
 function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_yedek.json'; a.click();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'ritm_yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function importBackup(event) {
+  const input = event.target;
+  const file = input.files && input.files[0];
+  if (!file) return;
+  input.value = '';
+
+  if (file.size === 0) {
+    toast('Seçilen yedek dosyası boş.');
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    toast('Yedek dosyası 10 MB sınırını aşıyor.');
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch (err) {
+    toast('Dosya okunamadı. Geçerli bir JSON yedeği seç.');
+    return;
+  }
+
+  try {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid-root');
+    if (!parsed.profile || typeof parsed.profile !== 'object' || Array.isArray(parsed.profile)) throw new Error('invalid-profile');
+    if (!parsed.goals || typeof parsed.goals !== 'object' || Array.isArray(parsed.goals)) throw new Error('invalid-goals');
+    if (!Array.isArray(parsed.foods) || !Array.isArray(parsed.workouts) || !Array.isArray(parsed.plans)) throw new Error('invalid-lists');
+    if (parsed.foods.length > 20000 || parsed.workouts.length > 20000 || parsed.plans.length > 20000) throw new Error('too-many-items');
+
+    const restored = {
+      ...parsed,
+      onboarded: parsed.onboarded === true,
+      prefs: { theme:'dark', accent:'ocean', card:'rounded', ...(parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs) ? parsed.prefs : {}) },
+      profile: { name:'', height:0, weight:0, age:0, gender:'', ...parsed.profile },
+      goals: { cal:2000, water:2500, sport:400, ...parsed.goals },
+      foods: parsed.foods,
+      workouts: parsed.workouts,
+      plans: parsed.plans
+    };
+
+    // Yedekten gelen arayüz tercihlerini bilinen seçeneklerle sınırla.
+    if (!['dark','light'].includes(restored.prefs.theme)) restored.prefs.theme = 'dark';
+    if (!['ocean','forest','sunset'].includes(restored.prefs.accent)) restored.prefs.accent = 'ocean';
+    if (!['rounded','sharp','glass'].includes(restored.prefs.card)) restored.prefs.card = 'rounded';
+
+    delete restored.profile.avatar;
+    if (typeof restored.profile.name !== 'string' || restored.profile.name.length > 40) throw new Error('invalid-name');
+    if (typeof restored.profile.gender !== 'string' || restored.profile.gender.length > 20) throw new Error('invalid-gender');
+    for (const key of ['height','weight','age']) {
+      const value = Number(restored.profile[key] || 0);
+      if (!Number.isFinite(value) || value < 0) throw new Error('invalid-profile-number');
+      restored.profile[key] = value;
+    }
+    if (restored.profile.height > 250 || restored.profile.weight > 350 || restored.profile.age > 110) throw new Error('profile-out-of-range');
+
+    for (const key of ['cal','water','sport']) {
+      const value = Number(restored.goals[key]);
+      if (!Number.isFinite(value) || value < 0) throw new Error('invalid-goal');
+      restored.goals[key] = Math.round(value);
+    }
+    if (restored.goals.cal < 500 || restored.goals.cal > 10000 || restored.goals.water < 250 || restored.goals.water > 10000 || restored.goals.sport > 5000) throw new Error('goal-out-of-range');
+
+    const water = Number(restored.water || 0);
+    if (!Number.isFinite(water) || water < 0 || water > 50000) throw new Error('invalid-water');
+    restored.water = water;
+    if (restored.dailyDate != null && (typeof restored.dailyDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(restored.dailyDate))) throw new Error('invalid-date');
+    if (![...restored.foods, ...restored.workouts, ...restored.plans].every(item => item && typeof item === 'object' && !Array.isArray(item))) throw new Error('invalid-record');
+  } catch (err) {
+    console.error('Ritm yedek doğrulama hatası:', err);
+    toast('Yedek dosyası geçersiz veya uyumsuz. Mevcut verilerin korunuyor.');
+    return;
+  }
+
+  const confirmed = confirm(
+    'Seçtiğin yedek mevcut Ritm verilerinin üzerine yazılacak.\n\n' +
+    'İşleme devam etmeden önce mevcut verilerini JSON olarak yedeklediğinden emin ol.\n\n' +
+    'Yedek geri yüklensin mi?'
+  );
+  if (!confirmed) return;
+
+  const previous = state;
+  state = restored;
+  if (!save()) {
+    state = previous;
+    toast('Yedek kaydedilemedi. Mevcut verilerin korunuyor.');
+    return;
+  }
+  toast('Yedek başarıyla geri yüklendi.');
+  setTimeout(() => location.reload(), 700);
 }
 function resetAll() {
   const message =
-    'Ritm üzerindeki profil, beslenme, su, spor, plan, hedef ve uygulama tercihlerin silinecek.\\n\\n' +
-    'Daha önce dışa aktardığın JSON yedek dosyaları cihazından otomatik silinmez.\\n\\n' +
+    'Ritm üzerindeki profil, beslenme, su, spor, plan, hedef ve uygulama tercihlerin silinecek.\n\n' +
+    'Daha önce dışa aktardığın JSON yedek dosyaları cihazından otomatik silinmez.\n\n' +
     'Bu işlem geri alınamaz. Devam etmek istiyor musun?';
-
   if (!confirm(message)) return;
-
   localStorage.removeItem(KEY);
   localStorage.removeItem('ritm_sfx');
-
   location.reload();
 }
 
