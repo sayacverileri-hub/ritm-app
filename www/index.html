@@ -1965,7 +1965,19 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ritm_yedek.json'; a.click();
 }
-function resetAll() { if (!confirm('Tüm Ritm verileri silinecek. Devam etmek istiyor musun?')) return; localStorage.removeItem(KEY); location.reload(); }
+function resetAll() {
+  const message =
+    'Ritm üzerindeki profil, beslenme, su, spor, plan, hedef ve uygulama tercihlerin silinecek.\\n\\n' +
+    'Daha önce dışa aktardığın JSON yedek dosyaları cihazından otomatik silinmez.\\n\\n' +
+    'Bu işlem geri alınamaz. Devam etmek istiyor musun?';
+
+  if (!confirm(message)) return;
+
+  localStorage.removeItem(KEY);
+  localStorage.removeItem('ritm_sfx');
+
+  location.reload();
+}
 
 /* Timer */
 let tMode = 'sw', tSec = 0, tInt = null;
