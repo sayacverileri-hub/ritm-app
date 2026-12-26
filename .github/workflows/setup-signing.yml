@@ -10,6 +10,29 @@ jobs:
 
     steps:
       - name: Java 17 kur
+        
+      - name: Daha once anahtar olusturulmus mu kontrol et
+        env:
+          GH_TOKEN: ${{ secrets.RITM_SECRETS_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          EXISTING=$(gh api "repos/${GITHUB_REPOSITORY}/actions/secrets" --jq '.secrets[].name')
+
+          for SECRET in \
+            ANDROID_KEYSTORE_BASE64 \
+            ANDROID_KEYSTORE_PASSWORD \
+            ANDROID_KEY_ALIAS \
+            ANDROID_KEY_PASSWORD
+          do
+            if echo "$EXISTING" | grep -Fxq "$SECRET"; then
+              echo "Imza Secret'lerinden biri zaten mevcut. Islem durduruldu."
+              exit 1
+            fi
+          done
+
+          echo "Mevcut imza Secret'i bulunamadi. Kurulum guvenle devam edebilir."
+
         uses: actions/setup-java@v4
         with:
           distribution: temurin
