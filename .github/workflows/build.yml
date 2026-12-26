@@ -1,3 +1,4 @@
+
 name: Build Ritm Release APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
@@ -33,20 +35,34 @@ jobs:
           npx capacitor-assets generate --android --iconBackgroundColor '#0284c7'
           npx cap sync android
 
-      - name: Imza anahtari olustur ve Release APK derle
+      - name: Kalici imza anahtariyla Release APK derle
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: android
+        shell: bash
         run: |
-          keytool -genkey -v -keystore app/ritm-release.keystore -alias ritm -keyalg RSA -keysize 2048 -validity 10000 -storepass Ritm2026! -keypass Ritm2026! -dname "CN=Ritm, OU=App, O=Ritm, L=Istanbul, ST=Istanbul, C=TR"
+          set -euo pipefail
+
+          KEYSTORE_PATH="$RUNNER_TEMP/ritm-release.keystore"
+
+          trap 'rm -f "$KEYSTORE_PATH"' EXIT
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+
+          test -s "$KEYSTORE_PATH"
+
           ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file=$(pwd)/app/ritm-release.keystore \
-            -Pandroid.injected.signing.store.password=Ritm2026! \
-            -Pandroid.injected.signing.key.alias=ritm \
-            -Pandroid.injected.signing.key.password=Ritm2026!
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
 
       - name: Imzali Release APK yukle
         uses: actions/upload-artifact@v4
         with:
           name: ritm-release-apk
-          path: |
-            android/app/build/outputs/apk/release/app-release.apk
-            android/app/ritm-release.keystore
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
