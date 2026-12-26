@@ -1,0 +1,115 @@
+
+name: Ritm - Kalici Imza Anahtari Olustur
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup-signing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Kalici imza anahtari olustur
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          STORE_PASSWORD=$(python3 -c "import secrets; print(secrets.token_urlsafe(36))")
+          KEY_PASSWORD=$(python3 -c "import secrets; print(secrets.token_urlsafe(36))")
+
+          keytool -genkeypair \
+            -keystore "$RUNNER_TEMP/ritm-release.keystore" \
+            -storetype JKS \
+            -alias ritm \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$STORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            -dname "CN=Ritm, OU=App, O=Ritm, L=Istanbul, ST=Istanbul, C=TR"
+
+          echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: GitHub Secrets alanina guvenli kaydet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RITM_SECRETS_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          KEYSTORE_PATH: ${{ runner.temp }}/ritm-release.keystore
+        run: |
+          set -euo pipefail
+
+          python3 -m pip install --quiet pynacl
+
+          python3 <<'PY'
+          import os
+          import json
+          import base64
+          import urllib.request
+          from nacl.public import PublicKey, SealedBox
+
+          token = os.environ["GH_TOKEN"]
+          repo = os.environ["REPOSITORY"]
+
+          def api(method, path, data=None):
+              url = "https://api.github.com" + path
+              body = None if data is None else json.dumps(data).encode()
+              req = urllib.request.Request(
+                  url,
+                  data=body,
+                  method=method,
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json"
+                  }
+              )
+              with urllib.request.urlopen(req) as response:
+                  raw = response.read()
+                  return json.loads(raw) if raw else {}
+
+          public = api("GET", f"/repos/{repo}/actions/secrets/public-key")
+          public_key = PublicKey(base64.b64decode(public["key"]))
+          box = SealedBox(public_key)
+          key_id = public["key_id"]
+
+          with open(os.environ["KEYSTORE_PATH"], "rb") as f:
+              keystore = base64.b64encode(f.read()).decode()
+
+          values = {
+              "ANDROID_KEYSTORE_BASE64": keystore,
+              "ANDROID_KEYSTORE_PASSWORD": os.environ["STORE_PASSWORD"],
+              "ANDROID_KEY_ALIAS": "ritm",
+              "ANDROID_KEY_PASSWORD": os.environ["KEY_PASSWORD"]
+          }
+
+          for name, value in values.items():
+              encrypted = base64.b64encode(
+                  box.encrypt(value.encode())
+              ).decode()
+
+              api(
+                  "PUT",
+                  f"/repos/{repo}/actions/secrets/{name}",
+                  {
+                      "encrypted_value": encrypted,
+                      "key_id": key_id
+                  }
+              )
+              print(name + " basariyla kaydedildi.")
+
+          print("Kalici imza anahtari kurulumu tamamlandi.")
+          PY
+
+      - name: Gecici dosyalari temizle
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/ritm-release.keystore"
